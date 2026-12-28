@@ -223,9 +223,9 @@ h2 { font-size: clamp(2.5rem, 5.2vw, 4.1rem); line-height: 1; letter-spacing: -.
 .shots img { width: 290px; flex: none; border-radius: 20px; border: 6px solid #12241E; scroll-snap-align: start; }
 
 /* Games */
-.games { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 36px; }
+.games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 36px; }
 .game { display: flex; flex-direction: column; align-items: flex-start; }
-.game-art { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; border-radius: 22px; overflow: hidden; margin-bottom: 26px; }
+.game-art { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; border-radius: 22px; overflow: hidden; margin-bottom: 26px; }
 .game-art img { width: 100%; }
 .game-art img:first-child { grid-column: 1 / -1; }
 .game h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 800; margin: 6px 0 12px; }
@@ -328,7 +328,7 @@ dialog::backdrop { background: rgb(8 16 13 / .72); }
   .stack-in { gap: 16px; height: 82px; }
   .stack-in > p { display: none; }
   .about { grid-template-columns: 1fr; }
-  .games, .game-wide { grid-template-columns: 1fr; }
+  .games, .game-wide { grid-template-columns: minmax(0, 1fr); }
   .game-wide .btn { grid-column: 1; }
   .steps { grid-template-columns: 1fr; }
   .steps li { padding: 26px 24px 30px; }
