@@ -515,6 +515,78 @@
     draw();
   })();
 
+  /* ---------- Good Side: a walk-in takes the first gap that fits ---------- */
+
+  (() => {
+    const box = $('#chairs');
+    if (!box) return;
+    // Minutes after 1 PM: [start, length]. The afternoon ends at 4 PM.
+    const END = 180, BOOKED = { Nilo: [[0, 30], [45, 45], [120, 45]], Jepoy: [[0, 45], [60, 60]], Ria: [[0, 60], [75, 30], [150, 30]] };
+    const rows = $('#chairs-rows'), log = $('#chairs-log');
+    let day, minutes = 30, newest = null;
+
+    const time = m => `${1 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} PM`;
+    const fits = (name, at, long) => at + long <= END && day[name].every(b => at + long <= b.at || at >= b.at + b.long);
+    const open = long => {
+      const list = [];
+      for (let at = 0; at < END; at += 15) for (const name of Object.keys(day)) if (fits(name, at, long)) list.push({ name, at });
+      return list;
+    };
+    const cut = () => $('[aria-pressed="true"]', box).firstChild.textContent;
+
+    function draw() {
+      rows.replaceChildren(...Object.entries(day).map(([name, list]) => {
+        const row = document.createElement('div'), track = document.createElement('div');
+        row.className = 'chair-row';
+        row.append(name, track);
+        const sorted = [...list].sort((a, b) => a.at - b.at);
+        track.setAttribute('role', 'img');
+        track.setAttribute('aria-label', sorted.map(b => `${b.walk ? 'Walk-in' : 'Booked'} ${time(b.at)} to ${time(b.at + b.long)}`).join(', '));
+        track.append(...sorted.map(b => {
+          const i = document.createElement('i');
+          i.className = `${b.walk ? 'walk' : ''}${b === newest ? ' new' : ''}`;
+          i.style.setProperty('--at', b.at);
+          i.style.setProperty('--long', b.long);
+          return i;
+        }));
+        return row;
+      }));
+    }
+    function add({ name, at }, long, walk) {
+      newest = { at, long, walk };
+      day[name].push(newest);
+      draw();
+    }
+    function reset() {
+      day = Object.fromEntries(Object.entries(BOOKED).map(([name, list]) => [name, list.map(([at, long]) => ({ at, long }))]));
+      newest = null;
+      draw();
+    }
+
+    $('#chairs-cuts').addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      $$('button', e.currentTarget).forEach(x => x.setAttribute('aria-pressed', x === b));
+      minutes = +b.dataset.cut;
+      const [first] = open(minutes);
+      log.textContent = first ? `${cut()}: the first ${minutes}-minute gap is ${time(first.at)} with ${first.name}.` : `${cut()}: no ${minutes}-minute gap left this afternoon.`;
+    });
+    $('#chairs-walk').addEventListener('click', () => {
+      const [first] = open(minutes);
+      if (!first) { log.textContent = `No ${minutes}-minute gap is left, so nobody gets squeezed in. Try a shorter service or start over.`; return; }
+      add(first, minutes, true);
+      log.textContent = `${first.name} is free first. The walk-in gets ${time(first.at)}, and that time disappears from online booking.`;
+    });
+    $('#chairs-online').addEventListener('click', () => {
+      const list = open(30), pick = list[Math.floor(Math.random() * list.length)];
+      if (!pick) { log.textContent = 'No haircut fits anymore, so the booking page shows this afternoon as full.'; return; }
+      add(pick, 30, false);
+      log.textContent = `Someone booked ${pick.name} online for ${time(pick.at)}. Walk-ins will now go around it.`;
+    });
+    $('#chairs-reset').addEventListener('click', () => { reset(); log.textContent = 'Pick a service, then add a walk-in.'; });
+    reset();
+  })();
+
   /* ---------- Same Frame: a small frame maker ---------- */
 
   (() => {
