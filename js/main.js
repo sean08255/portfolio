@@ -444,6 +444,77 @@
     draw();
   })();
 
+  /* ---------- Cloud Counter: two counters, one stock ---------- */
+
+  (() => {
+    const race = $('#race');
+    if (!race) return;
+    const START = { Violet: 1, Arctic: 5, Sunset: 3 }, FULL = 6;
+    const colour = { Violet: '#845EF7', Arctic: '#22B8CF', Sunset: '#FF922B' };
+    const stock = { ...START }, tills = $$('[data-till]', race), log = $('#race-log'), tanks = $('#race-tanks');
+    let pick = 'Violet', busy = false;
+
+    for (const name of Object.keys(START)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.flavor = name;
+      b.style.setProperty('--c', colour[name]);
+      b.innerHTML = '<i aria-hidden="true"></i><span></span><small></small>';
+      $('span', b).textContent = name;
+      tanks.append(b);
+    }
+    const left = n => (n ? `${n} left` : 'Sold out');
+    const draw = () => $$('button', tanks).forEach(b => {
+      const n = stock[b.dataset.flavor];
+      b.setAttribute('aria-pressed', b.dataset.flavor === pick);
+      b.style.setProperty('--full', n / FULL);
+      $('small', b).textContent = left(n);
+    });
+    const ready = () => tills.forEach(t => { t.textContent = 'Ready'; });
+
+    // The first request to reach the server takes the item. The other one finds the shelf empty.
+    function sell(counters) {
+      if (busy) return;
+      busy = true;
+      ready();
+      counters.forEach(i => { tills[i].textContent = 'Saving…'; });
+      const order = counters.length > 1 && Math.random() < .5 ? [...counters].reverse() : counters;
+      setTimeout(() => {
+        const sold = order.filter(i => {
+          const ok = stock[pick] > 0;
+          if (ok) stock[pick]--;
+          tills[i].textContent = ok ? 'Sold' : 'Sold out';
+          return ok;
+        });
+        const lost = order.filter(i => !sold.includes(i)), n = i => `Counter ${i + 1}`;
+        if (!sold.length) log.textContent = `${pick} is sold out, so nothing was saved. Restock to try again.`;
+        else if (lost.length) log.textContent = `${n(sold[0])} was first and got the last ${pick}. ${n(lost[0])} is told it's sold out, and that sale isn't saved.`;
+        else log.textContent = `${sold.length > 1 ? 'Both sales went through' : `${n(sold[0])} sold one ${pick}`}. ${stock[pick] ? `${stock[pick]} left on every screen.` : 'It now shows as sold out on every screen.'}`;
+        busy = false;
+        draw();
+      }, still.matches ? 0 : 450);
+    }
+
+    tanks.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b || busy) return;
+      pick = b.dataset.flavor;
+      ready();
+      log.textContent = `${pick}: ${left(stock[pick]).toLowerCase()}.`;
+      draw();
+    });
+    race.addEventListener('click', e => { const b = e.target.closest('[data-sell]'); if (b) sell([+b.dataset.sell]); });
+    $('#race-both').addEventListener('click', () => sell([0, 1]));
+    $('#race-refill').addEventListener('click', () => {
+      if (busy) return;
+      Object.assign(stock, START);
+      ready();
+      log.textContent = 'Stock is back to where it started.';
+      draw();
+    });
+    draw();
+  })();
+
   /* ---------- Same Frame: a small frame maker ---------- */
 
   (() => {
