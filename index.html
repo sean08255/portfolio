@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
@@ -46,6 +46,7 @@
     <a class="logo" href="#top" aria-label="Sean Calvin, back to top">SC<i></i></a>
     <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="#work">Work</a>
+      <a href="#games">Games</a>
       <a href="#skills">Skills</a>
       <a href="#about">About</a>
       <a href="#process">How I work</a>
@@ -115,7 +116,7 @@
     <div class="wrap stack-in">
       <p>Tools I use</p>
       <div class="belt"><ul id="belt">
-        <li>React</li><li>React Native</li><li>TypeScript</li><li>Node.js</li><li>C#</li><li>.NET MAUI</li><li>Expo</li><li>Firebase</li><li>Google Maps</li><li>Cloudflare Workers</li><li>SQLite</li>
+        <li>React</li><li>React Native</li><li>TypeScript</li><li>Node.js</li><li>C#</li><li>.NET MAUI</li><li>Expo</li><li>Firebase</li><li>Google Maps</li><li>Cloudflare Workers</li><li>SQLite</li><li>Godot</li>
       </ul></div>
       <button class="icon-btn ring" id="belt-btn" type="button" aria-label="Pause the moving list"><svg><use href="#i-pause"/></svg></button>
     </div>
@@ -256,6 +257,56 @@
     </div>
   </section>
 
+  <section class="wrap section" id="games">
+    <header class="head">
+      <h2>Games I made<i class="stop"></i></h2>
+      <p>Story games made with Godot and published on itch.io. Two are out now and one is on the way.</p>
+    </header>
+
+    <div class="games">
+      <article class="game">
+        <div class="game-art">
+          <img src="img/lbw-1.webp" width="1120" height="630" loading="lazy" alt="Look Both Ways, drawn in crayon: a dog and a goose in a safety vest help ducklings over a road crossing">
+          <img src="img/lbw-2.webp" width="560" height="315" loading="lazy" alt="The dog flying a hedgehog like a kite between grumpy clouds">
+          <img src="img/lbw-3.webp" width="560" height="315" loading="lazy" alt="A staring contest with a wide-eyed deer">
+        </div>
+        <p class="kind">Windows and Android</p>
+        <h3>Look Both Ways</h3>
+        <p>Soup is a very good dog trying to get home. A short story game drawn in crayon, with seven silly minigames. It looks like it's for children, but it gets dark near the end.</p>
+        <p class="made">AI-assisted code, art and sound</p>
+        <a class="btn btn-line" href="https://sencal.itch.io/look-both-ways" target="_blank" rel="noopener">Get Look Both Ways <svg><use href="#i-out"/></svg></a>
+      </article>
+
+      <article class="game">
+        <div class="game-art">
+          <img src="img/hob-1.webp" width="1120" height="630" loading="lazy" alt="Goodnight, Hob: a small lamplighter outside a glowing bakery, with the baker saying the bread is fresh yesterday">
+          <img src="img/hob-2.webp" width="560" height="315" loading="lazy" alt="A fight screen with a huge horned toll keeper holding a cup of tea">
+          <img src="img/hob-3.webp" width="560" height="315" loading="lazy" alt="Three singing candles sending music notes at the player's flame">
+        </div>
+        <p class="kind">Windows and Android</p>
+        <h3>Goodnight, Hob</h3>
+        <p>You are the smallest lamplighter in a town where morning never came. Light the lamps, meet the neighbours, and fight what gets in your way or talk it round. About an hour long.</p>
+        <a class="btn btn-line" href="https://sencal.itch.io/goodnight-hob" target="_blank" rel="noopener">Get Goodnight, Hob <svg><use href="#i-out"/></svg></a>
+      </article>
+
+      <article class="game game-wide">
+        <div class="game-art">
+          <img src="img/llo-2.webp" width="1152" height="648" loading="lazy" alt="Leave the Light On by day: a cream-coloured street and a photo of a neighbour asleep on his bench">
+          <img src="img/llo-3.webp" width="1152" height="648" loading="lazy" alt="The same street at night, drawn in red, with a giant hand reaching across it">
+        </div>
+        <div>
+          <p class="kind">In development</p>
+          <h3>Leave the Light On</h3>
+        </div>
+        <div>
+          <p>A story horror game drawn in black, cream and one red. You carry a lamp, and it decides what you can see. About two hours long, with two endings.</p>
+          <p class="made">AI-assisted code, art, sound and text</p>
+        </div>
+        <a class="btn btn-line" href="https://sencal.itch.io/leave-the-light-on" target="_blank" rel="noopener">Watch the trailer <svg><use href="#i-out"/></svg></a>
+      </article>
+    </div>
+  </section>
+
   <section class="wrap section" id="skills">
     <header class="head"><h2>What I can build for you<i class="stop"></i></h2></header>
     <div class="skills">
@@ -263,6 +314,7 @@
       <div><h3>Websites</h3><p>React, TypeScript, JavaScript, HTML5, CSS, responsive layouts</p><p class="seen"></p></div>
       <div><h3>Backend and data</h3><p>Node.js, Firebase, Firestore, SQLite, Cloudflare Workers, API integration</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
       <div><h3>Maps and location</h3><p>Google Maps, GPS, zone maps, route finding</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
+      <div><h3>Games</h3><p>Godot Engine, GDScript, 2D games for Windows and Android</p><p class="seen"><a href="#games">Look Both Ways</a><a href="#games">Goodnight, Hob</a></p></div>
     </div>
   </section>
 
