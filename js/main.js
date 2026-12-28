@@ -73,6 +73,9 @@
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
+    // On a phone the project tabs scroll sideways, so bring the chosen one into view.
+    const list = tab.closest('[role="tablist"]');
+    list.scrollLeft = tab.offsetLeft - list.offsetLeft - 60;
   };
   $$('[role="tablist"]').forEach(list => {
     const tabs = $$('[role="tab"]', list);
@@ -439,6 +442,132 @@
       draw();
     });
     draw();
+  })();
+
+  /* ---------- Same Frame: a small frame maker ---------- */
+
+  (() => {
+    const cv = $('#strip');
+    if (!cv) return;
+    const g = cv.getContext('2d'), W = 360, H = 1080, M = 20, GAP = 8;
+    const PW = W - M * 2, PH = Math.round(PW * 2 / 3);
+    const colours = { '#C3B1DC': 'Lilac', '#F3B8B5': 'Blush', '#A3161F': 'Red', '#FFC64A': 'Yellow', '#A9CFE0': 'Sky', '#223A63': 'Navy', '#FFFFFF': 'White', '#17100E': 'Black' };
+    const patterns = { plain: 'Plain', hearts: 'Hearts', dots: 'Dots', checks: 'Checks', stripes: 'Stripes' };
+    const edges = { square: 'Square', round: 'Rounded' };
+    const look = { colour: '#C3B1DC', pattern: 'hearts', edge: 'round' };
+    const POSES = 4, SW = 216, SH = 288;
+    let shots = [[0, 0], [1, 1], [2, 2], [3, 3]], timer = 0;
+
+    const people = new Image();
+    const dark = c => { const [r, b, l] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return r * .3 + b * .59 + l * .11 < 140; };
+
+    function pattern(tint) {
+      g.fillStyle = tint;
+      if (look.pattern === 'stripes') for (let i = 0; i < 17; i += 2) g.fillRect(i * W / 17, 0, W / 17, H);
+      if (look.pattern === 'checks') for (let y = 0, j = 0; y < H; y += 15, j++) for (let x = (j % 2) * 15; x < W; x += 30) g.fillRect(x, y, 15, 15);
+      if (look.pattern !== 'dots' && look.pattern !== 'hearts') return;
+      g.beginPath();
+      for (let y = 7, j = 0; y < H + 20; y += 17, j++) for (let x = (j % 2) * 10; x < W + 20; x += 20) {
+        g.moveTo(x, y + 5);
+        if (look.pattern === 'dots') { g.moveTo(x + 4, y); g.arc(x, y, 4, 0, Math.PI * 2); }
+        else { g.bezierCurveTo(x - 11, y - 2, x - 5, y - 9, x, y - 3); g.bezierCurveTo(x + 5, y - 9, x + 11, y - 2, x, y + 5); }
+      }
+      g.fill();
+    }
+
+    function draw(flash = 0, count = '') {
+      const ink = dark(look.colour) ? '#FFF3D8' : '#24110E';
+      g.fillStyle = look.colour;
+      g.fillRect(0, 0, W, H);
+      pattern(look.colour === '#FFFFFF' ? '#A3161F' : dark(look.colour) ? 'rgb(255 243 216 / .5)' : '#FFFFFF');
+      shots.forEach(([a, b], i) => {
+        const y = M + i * (PH + GAP);
+        g.save();
+        g.beginPath();
+        g.roundRect(M, y, PW, PH, look.edge === 'round' ? 20 : 0);
+        g.clip();
+        if (people.naturalWidth) {
+          g.drawImage(people, a * SW, 0, SW, SH, M, y, PW / 2, PH);
+          g.drawImage(people, b * SW, SH, SW, SH, M + PW / 2, y, PW / 2, PH);
+        }
+        if (flash) { g.fillStyle = `rgb(255 255 255 / ${flash})`; g.fillRect(M, y, PW, PH); }
+        g.restore();
+        if (count) {
+          g.font = '800 92px "Schibsted Grotesk", sans-serif';
+          g.textAlign = 'center';
+          g.lineWidth = 10; g.lineJoin = 'round';
+          g.strokeStyle = '#12241E'; g.fillStyle = '#FFC629';
+          g.strokeText(count, W / 2, y + 88);
+          g.fillText(count, W / 2, y + 88);
+        }
+      });
+      const top = M + 4 * (PH + GAP);
+      g.fillStyle = look.colour;
+      g.fillRect(M, top + 10, PW, H - top - M - 10);
+      g.fillStyle = ink;
+      g.textAlign = 'center';
+      g.font = '800 44px "Schibsted Grotesk", sans-serif';
+      g.fillText('Mia & Jo', W / 2, top + 68);
+      g.font = '500 20px "Schibsted Grotesk", sans-serif';
+      g.fillText('Manila and London', W / 2, top + 102);
+    }
+
+    const shuffle = () => {
+      // Four different pairings each time, so no two photos on a strip match.
+      const order = [0, 1, 2, 3].sort(() => Math.random() - .5), turn = Math.random() * POSES | 0;
+      shots = order.map(a => [a, (a + turn) % POSES]);
+    };
+    const shoot = $('#strip-shoot'), note = $('#strip-note');
+    shoot.addEventListener('click', () => {
+      if (timer) return;
+      const beats = still.matches ? 0 : 9;
+      let n = 0;
+      shoot.setAttribute('aria-disabled', 'true');
+      const step = () => {
+        if (n < beats) {
+          shuffle();
+          draw(0, String(3 - (n / 3 | 0)));
+          n++;
+          timer = setTimeout(step, 300);
+          return;
+        }
+        shuffle();
+        let f = still.matches ? 0 : 1;
+        const fade = () => {
+          draw(Math.max(0, f));
+          f -= .08;
+          if (f > -.08) { timer = setTimeout(fade, 30); return; }
+          timer = 0;
+          shoot.removeAttribute('aria-disabled');
+          note.textContent = 'In the real booth, two cameras do this together';
+        };
+        fade();
+      };
+      step();
+    });
+
+    const choices = (box, options, key, swatch) => {
+      $(box).append(...Object.entries(options).map(([value, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', look[key] === value);
+        if (swatch) { b.style.background = value; b.setAttribute('aria-label', label); b.title = label; } else b.textContent = label;
+        b.addEventListener('click', () => {
+          look[key] = value;
+          $$('button', $(box)).forEach(o => o.setAttribute('aria-pressed', o === b));
+          if (!timer) draw();
+        });
+        return b;
+      }));
+    };
+    choices('#strip-colours', colours, 'colour', true);
+    choices('#strip-patterns', patterns, 'pattern');
+    choices('#strip-edges', edges, 'edge');
+
+    people.onload = () => draw();
+    people.src = 'img/sf-people.webp';
+    draw();
+    document.fonts.load('800 44px "Schibsted Grotesk"').then(() => { if (!timer) draw(); });
   })();
 
   /* ---------- Contact: Taal at sunset ---------- */
