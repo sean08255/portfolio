@@ -11,6 +11,7 @@
   --stage-green: #CFE5D3;
   --stage-blue: #CFE0EE;
   --stage-red: #F3D6CF;
+  --stage-yellow: #F6E3A8;
   --r: 18px;
   --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --pixel: "Pixelify Sans", "Courier New", monospace;
@@ -29,6 +30,7 @@
   --stage-green: #1C3A2C;
   --stage-blue: #1B3244;
   --stage-red: #432420;
+  --stage-yellow: #3E3417;
   color-scheme: dark;
 }
 
@@ -150,6 +152,7 @@ h2 { font-size: clamp(2.5rem, 5.2vw, 4.1rem); line-height: 1; letter-spacing: -.
 .stage-green { background: var(--stage-green); }
 .stage-blue { background: var(--stage-blue); }
 .stage-red { background: var(--stage-red); }
+.stage-yellow { background: var(--stage-yellow); }
 .seg { display: flex; padding: 5px; gap: 2px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 62%, transparent); margin-bottom: 24px; }
 .seg button { min-height: 44px; padding: 0 17px; border-radius: 10px; font-weight: 600; font-size: 1rem; }
 .seg button:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
@@ -223,7 +226,7 @@ h2 { font-size: clamp(2.5rem, 5.2vw, 4.1rem); line-height: 1; letter-spacing: -.
 [data-theme="dark"] .phrases [aria-pressed="true"] { box-shadow: inset 0 0 0 2px #6FB1EE; }
 .say { background: #0C5CA6; color: #fff; border-radius: 16px; padding: 16px 18px 18px; }
 .say p { font-size: 1.45rem; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; margin-top: 6px; min-height: 2.5em; }
-#v-bsc3, #v-sf3 { max-width: none; }
+#v-bsc3, #v-sf3, #v-cc3 { max-width: none; }
 .shots { scrollbar-width: thin; scrollbar-color: var(--ink) transparent; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; border-radius: 22px; }
 .shots img { width: 290px; flex: none; border-radius: 20px; border: 6px solid #12241E; scroll-snap-align: start; }
 
@@ -239,6 +242,23 @@ h2 { font-size: clamp(2.5rem, 5.2vw, 4.1rem); line-height: 1; letter-spacing: -.
 .chips [aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
 [data-theme="dark"] .chips [aria-pressed="true"] { color: #0A110E; }
 .booth .btn { padding: 0 12px; }
+
+.race { padding: 14px 18px 18px; }
+.race h5 { font-size: 1rem; }
+.race-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.tanks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tanks button { display: grid; justify-items: center; padding: 14px 4px 12px; border: 1.5px solid var(--line); border-radius: 14px; font-weight: 600; line-height: 1.3; }
+.tanks button:hover { border-color: var(--ink); }
+.tanks [aria-pressed="true"] { border-color: transparent; box-shadow: 0 0 0 3px var(--blue); }
+.tanks i { position: relative; width: 38px; height: 74px; border-radius: 13px; margin-bottom: 10px; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, var(--surface)); box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--c) 60%, var(--surface)); }
+.tanks i::after { content: ""; position: absolute; inset: 0; background: var(--c); transform: translateY(calc(100% - var(--full) * 100%)); transition: transform .3s; }
+.tanks small { font-size: .9375rem; font-weight: 400; color: var(--ink-2); }
+.tills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0 8px; }
+.till { padding: 12px 14px 14px; border-radius: 14px; background: var(--sunk); display: grid; }
+.till p { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; margin: 2px 0 12px; }
+.till .btn { background: var(--surface); padding: 0 8px; }
+.race > .btn { width: 100%; }
+.race .readout { min-height: 5.4em; }
 
 /* Games */
 .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 36px; }
@@ -382,6 +402,9 @@ dialog::backdrop { background: rgb(8 16 13 / .72); }
 
 @media (max-width: 350px) {
   .seg button { padding: 0 2px; font-size: .875rem; }
+  .case-row .btn { padding: 0 12px; }
+  .till { padding: 12px 10px; }
+  .till .btn { padding: 0 4px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
