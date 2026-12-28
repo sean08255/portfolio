@@ -222,6 +222,22 @@ h2 { font-size: clamp(2.5rem, 5.2vw, 4.1rem); line-height: 1; letter-spacing: -.
 .shots { scrollbar-width: thin; scrollbar-color: var(--ink) transparent; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; border-radius: 22px; }
 .shots img { width: 290px; flex: none; border-radius: 20px; border: 6px solid #12241E; scroll-snap-align: start; }
 
+/* Games */
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 36px; }
+.game { display: flex; flex-direction: column; align-items: flex-start; }
+.game-art { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; border-radius: 22px; overflow: hidden; margin-bottom: 26px; }
+.game-art img { width: 100%; }
+.game-art img:first-child { grid-column: 1 / -1; }
+.game h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 800; margin: 6px 0 12px; }
+.game p:not(.kind) { color: var(--ink-2); max-width: 34em; }
+.game .made { font-size: .9375rem; margin-top: 10px; }
+.game .btn { margin-top: auto; }
+.game > p:last-of-type { margin-bottom: 26px; }
+.game-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.35fr auto; gap: 0 40px; align-items: start; }
+.game-wide .game-art { grid-column: 1 / -1; gap: 0; }
+.game-wide .game-art img { grid-column: auto; }
+.game-wide .btn { margin-top: 4px; }
+
 /* Skills */
 .skills > div { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 10px 36px; padding: 28px 0; border-top: 1px solid var(--line); align-items: baseline; }
 .skills > div:last-child { border-bottom: 1px solid var(--line); }
@@ -288,6 +304,9 @@ dialog::backdrop { background: rgb(8 16 13 / .72); }
   .case-copy .btn { margin-top: 0; }
   .stage { min-height: 0; }
   .about { gap: 40px; }
+  .games { gap: 52px 24px; }
+  .game-wide { grid-template-columns: 1fr 1.3fr; }
+  .game-wide .btn { grid-column: 2; justify-self: start; margin-top: 22px; }
   .skills > div { grid-template-columns: 1fr 1.3fr; }
   .seen { grid-column: 2; }
   .seen:empty { display: none; }
@@ -309,6 +328,8 @@ dialog::backdrop { background: rgb(8 16 13 / .72); }
   .stack-in { gap: 16px; height: 82px; }
   .stack-in > p { display: none; }
   .about { grid-template-columns: 1fr; }
+  .games, .game-wide { grid-template-columns: 1fr; }
+  .game-wide .btn { grid-column: 1; }
   .steps { grid-template-columns: 1fr; }
   .steps li { padding: 26px 24px 30px; }
   .steps li + li { border-left: 0; border-top: 1px solid var(--line); }
@@ -328,6 +349,7 @@ dialog::backdrop { background: rgb(8 16 13 / .72); }
   .skills > div { grid-template-columns: 1fr; }
   .seen { grid-column: 1; }
   .shots img { width: 236px; }
+  .game-wide .game-art { grid-template-columns: 1fr; }
   .about dl div { grid-template-columns: 7em 1fr; }
 }
 
