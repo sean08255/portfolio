@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -125,12 +125,13 @@
   <section class="wrap section" id="work">
     <header class="head">
       <h2>Selected work<i class="stop"></i></h2>
-      <p>Two Android apps for people in Batangas and a live website for couples. All three demos run in your browser.</p>
+      <p>Two Android apps for people in Batangas, a sales system for shops and a photobooth for couples. All four demos run in your browser.</p>
     </header>
 
     <div class="case">
       <div class="case-tabs" role="tablist" aria-label="Projects">
         <button role="tab" id="t-ewb" aria-controls="p-ewb" aria-selected="true">EWasBaha</button>
+        <button role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" tabindex="-1">Cloud Counter</button>
         <button role="tab" id="t-sf" aria-controls="p-sf" aria-selected="false" tabindex="-1">Same Frame</button>
         <button role="tab" id="t-bsc" aria-controls="p-bsc" aria-selected="false" tabindex="-1">Batangas Safety Companion</button>
       </div>
@@ -196,6 +197,65 @@
           <div class="view" role="tabpanel" id="v-ewb3" aria-labelledby="s-ewb3" hidden>
             <img class="shot-wide" src="img/ewb-1.webp" width="690" height="518" loading="lazy" alt="EWasBaha cover showing the Barangay Cuta flood map with safe, mild and danger zones">
             <img class="shot-wide" src="img/ewb-2.webp" width="690" height="518" loading="lazy" alt="Six EWasBaha features: flood situation, safe routes, report flood, safety tips, hotlines and notifications">
+          </div>
+        </div>
+      </article>
+
+      <article class="case-panel" role="tabpanel" id="p-cc" aria-labelledby="t-cc" hidden>
+        <div class="case-copy">
+          <p class="kind">Stock and sales system for vape shops</p>
+          <h3>Cloud Counter</h3>
+          <h4>Two cashiers, one left. Who gets it?</h4>
+          <p>Cashiers sell from any phone, tablet or computer and share the same stock. The app works out the change, asks for the 18+ check and warns when a flavor runs low. The owner sees sales, profit and best sellers.</p>
+          <p>Try it: let both counters sell the last Violet at the same time.</p>
+          <p class="made">AI-assisted code and design</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Hono</li><li>SQLite</li><li>Cloudflare Workers</li></ul>
+          <div class="case-row">
+            <a class="btn btn-solid" href="https://sean08255.github.io/cloud-counter/" target="_blank" rel="noopener">Open the full demo <svg><use href="#i-out"/></svg></a>
+            <button class="btn btn-line" type="button" data-dialog="d-cc">Read the case study</button>
+          </div>
+        </div>
+        <div class="stage stage-yellow">
+          <div class="seg" role="tablist" aria-label="Cloud Counter views">
+            <button role="tab" id="s-cc1" aria-controls="v-cc1" aria-selected="true">Stock demo</button>
+            <button role="tab" id="s-cc2" aria-controls="v-cc2" aria-selected="false" tabindex="-1">System flow</button>
+            <button role="tab" id="s-cc3" aria-controls="v-cc3" aria-selected="false" tabindex="-1">Screens</button>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-cc1" aria-labelledby="s-cc1">
+            <div class="card race" id="race">
+              <div class="race-top"><h5 id="race-h">Shared stock</h5><button class="link" type="button" id="race-refill">Restock</button></div>
+              <div class="tanks" id="race-tanks" role="group" aria-labelledby="race-h"></div>
+              <div class="tills">
+                <div class="till"><h5>Counter 1</h5><p data-till>Ready</p><button class="btn btn-line btn-sm" type="button" data-sell="0" aria-label="Sell one at counter 1">Sell one</button></div>
+                <div class="till"><h5>Counter 2</h5><p data-till>Ready</p><button class="btn btn-line btn-sm" type="button" data-sell="1" aria-label="Sell one at counter 2">Sell one</button></div>
+              </div>
+              <button class="btn btn-solid" type="button" id="race-both">Both sell at once</button>
+              <p class="readout" id="race-log" aria-live="polite">Pick a flavor, then sell it.</p>
+            </div>
+            <p class="note">Interactive demo with sample stock</p>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-cc2" aria-labelledby="s-cc2" hidden>
+            <div class="flow">
+              <div class="card node"><h5>Every counter</h5><p>One React app for phones, tablets and computers, with a login for each person.</p></div>
+              <p class="wire down up">sales and stock, both ways</p>
+              <div class="card node node-hub"><h5>Shop server</h5><p>TypeScript and Hono, on Node.js or Cloudflare Workers. It checks the login, the price and the 18+ box before it saves a sale.</p></div>
+              <p class="wire down">saves the sale and the stock together</p>
+              <div class="card node"><h5>Database</h5><p>SQLite on one computer or Cloudflare D1 online. It refuses any sale that would take the stock below zero.</p></div>
+              <p class="wire down">adds up the sales</p>
+              <div class="card node"><h5>Owner's reports</h5><p>Sales, profit, best sellers and payment types for any dates.</p></div>
+            </div>
+            <p class="note">The public demo runs the same server code inside your browser.</p>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-cc3" aria-labelledby="s-cc3" hidden>
+            <div class="shots" tabindex="0" role="group" aria-label="App screenshots, scroll sideways">
+              <img src="img/cc-1.webp" width="520" height="1040" loading="lazy" alt="The selling screen on a phone, with a colored tank for each flavor that empties as the stock runs down">
+              <img src="img/cc-2.webp" width="520" height="1040" loading="lazy" alt="Taking a cash payment, with the change worked out and a check that the customer is 18 or older">
+              <img src="img/cc-3.webp" width="520" height="1040" loading="lazy" alt="The stock page listing flavors that are low or sold out">
+              <img src="img/cc-4.webp" width="520" height="1040" loading="lazy" alt="The owner's report with total sales, profit and a bar chart of sales per day">
+            </div>
           </div>
         </div>
       </article>
@@ -372,8 +432,8 @@
     <header class="head"><h2>What I can build for you<i class="stop"></i></h2></header>
     <div class="skills">
       <div><h3>Mobile apps</h3><p>React Native, Expo, C#, .NET MAUI, Xamarin, Android</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
-      <div><h3>Websites</h3><p>React, TypeScript, JavaScript, HTML5, CSS, responsive layouts</p><p class="seen"><a href="#work" data-open="t-sf">Same Frame</a></p></div>
-      <div><h3>Backend and data</h3><p>Node.js, Firebase, Firestore, SQLite, Cloudflare Workers, API integration</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
+      <div><h3>Websites</h3><p>React, TypeScript, JavaScript, HTML5, CSS, responsive layouts</p><p class="seen"><a href="#work" data-open="t-cc">Cloud Counter</a><a href="#work" data-open="t-sf">Same Frame</a></p></div>
+      <div><h3>Backend and data</h3><p>Node.js, Firebase, Firestore, SQLite, Cloudflare Workers, API integration</p><p class="seen"><a href="#work" data-open="t-cc">Cloud Counter</a><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
       <div><h3>Maps and location</h3><p>Google Maps, GPS, zone maps, route finding</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
       <div><h3>Games</h3><p>Godot Engine, GDScript, 2D games for Windows and Android</p><p class="seen"><a href="#games">Look Both Ways</a><a href="#games">Goodnight, Hob</a><a href="#games">Leave the Light On</a></p></div>
     </div>
@@ -450,6 +510,28 @@
   <p>C# and .NET MAUI for Android, Google Maps, Firebase Auth and Firestore for shared reports, SQLite for offline data, and Open-Meteo for weather.</p>
 </dialog>
 
+<dialog id="d-cc" class="sheet" aria-labelledby="d-cc-h">
+  <button class="icon-btn sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <h2 id="d-cc-h">Cloud Counter</h2>
+  <p class="lede">A stock and sales system for vape shops that works on phones, tablets and computers.</p>
+  <h3>The problem</h3>
+  <p>A vape shop sells the same product in many flavors and strengths. With two people selling, a notebook or a spreadsheet soon stops matching the shelf, and the owner can't tell what really made money.</p>
+  <h3>What I built</h3>
+  <ul>
+    <li>A selling screen with a button for each flavor, change for cash, and a record of each GCash or Maya payment.</li>
+    <li>An 18+ check that every sale needs before it can be saved.</li>
+    <li>Low-stock warnings, deliveries, shelf counts and a history of every stock change.</li>
+    <li>Reports for any dates, with profit, best sellers and a download for Excel.</li>
+    <li>Separate logins. Cashiers don't see cost prices or profit.</li>
+  </ul>
+  <h3>How the last item stays safe</h3>
+  <p>The sale and the stock change are saved together or not at all, and the database refuses to go below zero. If two people sell the last one at the same moment, one sale goes through and the other cashier is told it's sold out. If the internet drops during a payment, pressing the button again doesn't count the sale twice.</p>
+  <h3>Being honest about the demo</h3>
+  <p>The public demo is a made-up shop with sample sales, and everything you do stays in your own browser tab. A real shop gets its own private copy with its own logins and database.</p>
+  <h3>Built with</h3>
+  <p>React and TypeScript on the front end, Hono on Node.js or Cloudflare Workers on the back end, and SQLite or Cloudflare D1 for the data. I made the code and design with AI assistance.</p>
+</dialog>
+
 <dialog id="d-sf" class="sheet" aria-labelledby="d-sf-h">
   <button class="icon-btn sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
   <h2 id="d-sf-h">Same Frame</h2>
@@ -497,6 +579,6 @@
   <div class="video-box" id="video-box"></div>
 </dialog>
 
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
