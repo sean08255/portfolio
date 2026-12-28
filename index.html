@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -125,13 +125,14 @@
   <section class="wrap section" id="work">
     <header class="head">
       <h2>Selected work<i class="stop"></i></h2>
-      <p>Two Android apps for people in Batangas, a sales system for shops and a photobooth for couples. All four demos run in your browser.</p>
+      <p>Two Android apps for people in Batangas, two systems for shops and a photobooth for couples. All five demos run in your browser.</p>
     </header>
 
     <div class="case">
       <div class="case-tabs" role="tablist" aria-label="Projects">
         <button role="tab" id="t-ewb" aria-controls="p-ewb" aria-selected="true">EWasBaha</button>
         <button role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" tabindex="-1">Cloud Counter</button>
+        <button role="tab" id="t-gs" aria-controls="p-gs" aria-selected="false" tabindex="-1">Good Side</button>
         <button role="tab" id="t-sf" aria-controls="p-sf" aria-selected="false" tabindex="-1">Same Frame</button>
         <button role="tab" id="t-bsc" aria-controls="p-bsc" aria-selected="false" tabindex="-1">Batangas Safety Companion</button>
       </div>
@@ -255,6 +256,69 @@
               <img src="img/cc-2.webp" width="520" height="1040" loading="lazy" alt="Taking a cash payment, with the change worked out and a check that the customer is 18 or older">
               <img src="img/cc-3.webp" width="520" height="1040" loading="lazy" alt="The stock page listing flavors that are low or sold out">
               <img src="img/cc-4.webp" width="520" height="1040" loading="lazy" alt="The owner's report with total sales, profit and a bar chart of sales per day">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-panel" role="tabpanel" id="p-gs" aria-labelledby="t-gs" hidden>
+        <div class="case-copy">
+          <p class="kind">Booking system for barbershops</p>
+          <h3>Good Side</h3>
+          <h4>Someone walks in. Who's free first?</h4>
+          <p>Customers book a barber, a time and even a haircut from their phone. Walk-ins go into the same schedule, so nobody gets double-booked. The owner sees income, busy hours and what to pay each barber.</p>
+          <p>Try it: pick a service and add a <span class="nb">walk-in</span>. It takes the first gap that fits.</p>
+          <p class="made">AI-assisted code, design and drawings</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Hono</li><li>SQLite</li><li>Cloudflare Workers</li></ul>
+          <div class="case-row">
+            <a class="btn btn-solid" href="https://sean08255.github.io/good-side/" target="_blank" rel="noopener">Open the full demo <svg><use href="#i-out"/></svg></a>
+            <button class="btn btn-line" type="button" data-dialog="d-gs">Read the case study</button>
+          </div>
+        </div>
+        <div class="stage stage-sand">
+          <div class="seg" role="tablist" aria-label="Good Side views">
+            <button role="tab" id="s-gs1" aria-controls="v-gs1" aria-selected="true">Walk-in demo</button>
+            <button role="tab" id="s-gs2" aria-controls="v-gs2" aria-selected="false" tabindex="-1">System flow</button>
+            <button role="tab" id="s-gs3" aria-controls="v-gs3" aria-selected="false" tabindex="-1">Screens</button>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-gs1" aria-labelledby="s-gs1">
+            <div class="card chairs" id="chairs">
+              <div class="race-top"><h5>This afternoon</h5><button class="link" type="button" id="chairs-reset">Start over</button></div>
+              <div class="hours" aria-hidden="true"><span>1 PM</span><span>2</span><span>3</span><span>4 PM</span></div>
+              <div id="chairs-rows"></div>
+              <ul class="legend"><li class="l-online">Booked online</li><li class="l-walk">Walk-in</li></ul>
+              <div class="cuts" id="chairs-cuts" role="group" aria-label="Service">
+                <button type="button" data-cut="15" aria-pressed="false">Beard trim<small>15 min</small></button>
+                <button type="button" data-cut="30" aria-pressed="true">Haircut<small>30 min</small></button>
+                <button type="button" data-cut="45" aria-pressed="false">Skin fade<small>45 min</small></button>
+              </div>
+              <button class="btn btn-solid" type="button" id="chairs-walk">Add a walk-in</button>
+              <button class="btn btn-line" type="button" id="chairs-online">Someone books online</button>
+              <p class="readout" id="chairs-log" aria-live="polite">Pick a service, then add a walk-in.</p>
+            </div>
+            <p class="note">Interactive demo with sample bookings</p>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-gs2" aria-labelledby="s-gs2" hidden>
+            <div class="flow">
+              <div class="card node"><h5>Customer's phone</h5><p>Pick a service, a barber and an open time. A private link changes or cancels it later.</p></div>
+              <p class="wire down up">open times out, bookings in</p>
+              <div class="card node node-hub"><h5>Shop server</h5><p>TypeScript and Hono, on Node.js or Cloudflare Workers. It checks the hours, days off and what each barber does.</p></div>
+              <p class="wire down">saves the booking</p>
+              <div class="card node"><h5>Database</h5><p>SQLite on one computer or Cloudflare D1 online. Each day is split into 5-minute pieces, and a piece can hold only one booking.</p></div>
+              <p class="wire down">same schedule on every screen</p>
+              <div class="card node"><h5>The shop</h5><p>Staff add walk-ins, start and finish haircuts, and write down the payment. The owner gets the reports.</p></div>
+            </div>
+            <p class="note">The public demo runs the same server code inside your browser.</p>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-gs3" aria-labelledby="s-gs3" hidden>
+            <div class="shots" tabindex="0" role="group" aria-label="App screenshots, scroll sideways">
+              <img src="img/gs-1.webp" width="520" height="1040" loading="lazy" alt="The barbershop's front page on a phone, with a striped awning, an Open sign and the next free chair">
+              <img src="img/gs-2.webp" width="520" height="1040" loading="lazy" alt="Booking a haircut by picking a day, an open time and a numbered haircut drawing">
+              <img src="img/gs-3.webp" width="520" height="1040" loading="lazy" alt="The shop's schedule, showing who is in each chair and the day's bookings on a timeline">
+              <img src="img/gs-4.webp" width="520" height="1040" loading="lazy" alt="The owner's report with total income, tips, no-shows and a bar chart of income per day">
             </div>
           </div>
         </div>
@@ -432,8 +496,8 @@
     <header class="head"><h2>What I can build for you<i class="stop"></i></h2></header>
     <div class="skills">
       <div><h3>Mobile apps</h3><p>React Native, Expo, C#, .NET MAUI, Xamarin, Android</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
-      <div><h3>Websites</h3><p>React, TypeScript, JavaScript, HTML5, CSS, responsive layouts</p><p class="seen"><a href="#work" data-open="t-cc">Cloud Counter</a><a href="#work" data-open="t-sf">Same Frame</a></p></div>
-      <div><h3>Backend and data</h3><p>Node.js, Firebase, Firestore, SQLite, Cloudflare Workers, API integration</p><p class="seen"><a href="#work" data-open="t-cc">Cloud Counter</a><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
+      <div><h3>Websites</h3><p>React, TypeScript, JavaScript, HTML5, CSS, responsive layouts</p><p class="seen"><a href="#work" data-open="t-cc">Cloud Counter</a><a href="#work" data-open="t-gs">Good Side</a><a href="#work" data-open="t-sf">Same Frame</a></p></div>
+      <div><h3>Backend and data</h3><p>Node.js, Firebase, Firestore, SQLite, Cloudflare Workers, API integration</p><p class="seen"><a href="#work" data-open="t-cc">Cloud Counter</a><a href="#work" data-open="t-gs">Good Side</a><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
       <div><h3>Maps and location</h3><p>Google Maps, GPS, zone maps, route finding</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
       <div><h3>Games</h3><p>Godot Engine, GDScript, 2D games for Windows and Android</p><p class="seen"><a href="#games">Look Both Ways</a><a href="#games">Goodnight, Hob</a><a href="#games">Leave the Light On</a></p></div>
     </div>
@@ -532,6 +596,29 @@
   <p>React and TypeScript on the front end, Hono on Node.js or Cloudflare Workers on the back end, and SQLite or Cloudflare D1 for the data. I made the code and design with AI assistance.</p>
 </dialog>
 
+<dialog id="d-gs" class="sheet" aria-labelledby="d-gs-h">
+  <button class="icon-btn sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <h2 id="d-gs-h">Good Side</h2>
+  <p class="lede">Online booking, walk-ins and reports for a barbershop, on phones, tablets and computers.</p>
+  <h3>The problem</h3>
+  <p>A barbershop has people who booked and people who just walk in. When bookings are in a chat and walk-ins are in someone's head, two people end up waiting for the same chair.</p>
+  <h3>What I built</h3>
+  <ul>
+    <li>A booking page where customers pick a service, a barber and an open time, and can point at one of nine drawn haircuts.</li>
+    <li>A private link for each booking, so customers can move or cancel it without an account.</li>
+    <li>One schedule for every chair. Walk-ins go to whoever is free first.</li>
+    <li>One tap to start a haircut and one to finish it, with the payment and tip.</li>
+    <li>Reports with income, busiest hours, no-shows and what to pay each barber, plus a download for Excel.</li>
+    <li>Separate logins. Barbers see the schedule and their own pay for the day, not the shop's reports.</li>
+  </ul>
+  <h3>How double bookings are stopped</h3>
+  <p>The database splits each barber's day into 5-minute pieces, and a piece can belong to only one booking. Online bookings, walk-ins, breaks and moved bookings all follow that rule. In my tests, ten people tried to take two chairs at the same moment. Two got them, and the rest were asked to pick another time.</p>
+  <h3>Being honest about the demo</h3>
+  <p>Good Side is a made-up shop with sample bookings, and everything you do stays in your own browser tab. It doesn't send texts or emails, and GCash and Maya payments are only written down. A real shop would get its own private copy with its own logins and database.</p>
+  <h3>Built with</h3>
+  <p>React and TypeScript on the front end, Hono on Node.js or Cloudflare Workers on the back end, and SQLite or Cloudflare D1 for the data. I made the code, design and drawings with AI assistance.</p>
+</dialog>
+
 <dialog id="d-sf" class="sheet" aria-labelledby="d-sf-h">
   <button class="icon-btn sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
   <h2 id="d-sf-h">Same Frame</h2>
@@ -579,6 +666,6 @@
   <div class="video-box" id="video-box"></div>
 </dialog>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
