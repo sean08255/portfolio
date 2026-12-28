@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sean Calvin | React & React Native Developer</title>
+<meta name="description" content="Sean Calvin builds websites and mobile apps with React, React Native, Node.js and C#. Based in the Philippines and available on Upwork.">
+<meta property="og:title" content="Sean Calvin | React & React Native Developer">
+<meta property="og:description" content="Websites and mobile apps built with React, React Native, Node.js and C#.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F6F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312241E'/%3E%3Cpath d='M20 10h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-7' fill='none' stroke='%23F5F6F1' stroke-width='3.4'/%3E%3Ccircle cx='24' cy='22' r='2.6' fill='%23FFC629'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-out" viewBox="0 0 20 20"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 20 20"><path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path d="M6 4.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L7.2 3.5A.8.8 0 0 0 6 4.2Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 20 20"><path d="M10 17.5s5.5-4.7 5.5-9a5.5 5.5 0 0 0-11 0c0 4.3 5.5 9 5.5 9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8.5" r="1.9" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.5 11.8A7 7 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 6.5h14M3 13.5h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Sean Calvin, back to top">SC<i></i></a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#process">How I work</a>
+    </nav>
+    <div class="nav-end">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark mode"><svg class="when-light"><use href="#i-moon"/></svg><svg class="when-dark"><use href="#i-sun"/></svg></button>
+      <a class="btn btn-solid btn-sm" href="https://www.upwork.com/freelancers/~01f937bda1af7749e6" target="_blank" rel="noopener">Hire me <svg><use href="#i-out"/></svg></a>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap" id="top">
+    <div class="hero-copy">
+      <p class="avail"><span class="dot"></span>Open for projects, 30+ hours a week</p>
+      <h1>Sean<br>Calvin<i class="stop"></i></h1>
+      <p class="role">React and React Native developer. I build websites and mobile apps that hold up on real phones.</p>
+      <div class="row">
+        <a class="btn btn-solid" href="#work">See my work <svg><use href="#i-down"/></svg></a>
+        <button class="btn btn-line" type="button" data-video><svg><use href="#i-play"/></svg> Watch my intro</button>
+      </div>
+      <p class="place"><svg><use href="#i-pin"/></svg> Calabarzon, Philippines <span data-clock></span></p>
+    </div>
+
+    <div class="hero-art">
+      <div class="device">
+        <svg class="device-body" viewBox="0 0 560 600" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F1E2"/><stop offset=".55" stop-color="#E2E3CF"/><stop offset="1" stop-color="#CDD2B9"/></linearGradient>
+            <linearGradient id="g-side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9B294"/><stop offset="1" stop-color="#7C8768"/></linearGradient>
+            <linearGradient id="g-ant" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A4C44"/><stop offset=".4" stop-color="#6E8278"/><stop offset="1" stop-color="#1E2E27"/></linearGradient>
+            <radialGradient id="g-sh"><stop offset="0" stop-color="#12241E" stop-opacity=".34"/><stop offset="1" stop-color="#12241E" stop-opacity="0"/></radialGradient>
+            <rect id="shell" x="36" y="96" width="460" height="450" rx="46"/>
+          </defs>
+          <ellipse cx="292" cy="572" rx="262" ry="24" fill="url(#g-sh)"/>
+          <rect x="98" y="30" width="15" height="90" rx="4" fill="url(#g-ant)"/>
+          <rect x="92" y="74" width="27" height="40" rx="6" fill="url(#g-ant)"/>
+          <circle cx="105.5" cy="24" r="14" fill="#FFC629"/><circle cx="101" cy="19" r="4" fill="#FFE9A6"/>
+          <g fill="url(#g-side)">
+            <use href="#shell" x="28" y="18"/><use href="#shell" x="24" y="15.5"/><use href="#shell" x="20" y="13"/><use href="#shell" x="16" y="10"/><use href="#shell" x="12" y="8"/><use href="#shell" x="8" y="5"/><use href="#shell" x="4" y="2.5"/>
+          </g>
+          <g stroke="#5F6A4D" stroke-width="4" stroke-linecap="round"><path d="M508 210v64M516 214v64"/></g>
+          <use href="#shell" fill="url(#g-face)"/>
+          <rect x="38" y="98" width="456" height="446" rx="44" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+          <rect x="64" y="122" width="404" height="320" rx="28" fill="#0B1512"/>
+          <rect x="64" y="122" width="404" height="320" rx="28" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" transform="translate(1.5 2)" style="mix-blend-mode:soft-light"/>
+          <g fill="#4A5640">
+            <g id="holes"><circle cx="80" cy="472" r="3.2"/><circle cx="94" cy="472" r="3.2"/><circle cx="108" cy="472" r="3.2"/><circle cx="122" cy="472" r="3.2"/><circle cx="136" cy="472" r="3.2"/><circle cx="150" cy="472" r="3.2"/><circle cx="164" cy="472" r="3.2"/><circle cx="178" cy="472" r="3.2"/></g>
+            <use href="#holes" y="13"/><use href="#holes" y="26"/><use href="#holes" y="39"/>
+          </g>
+          <circle cx="226" cy="492" r="7" fill="#1E7A4C"/><circle class="led" cx="226" cy="492" r="4" fill="#8CF0B4"/>
+        </svg>
+        <p class="device-status" id="route-status" aria-live="polite">Finding a dry route</p>
+        <canvas id="route-map" width="160" height="120" tabindex="0" role="application" aria-label="Pixel map of a small town. A person walks the safest route to an evacuation center. Use the arrow keys to pick a tile and Enter to flood it."></canvas>
+        <button class="key key-rain" id="rain" type="button">Rain</button>
+        <button class="key key-dry" id="dry" type="button">Dry</button>
+      </div>
+      <p class="hint" aria-hidden="true"><span>Tap the map,<br>change the route</span>
+        <svg viewBox="0 0 90 60"><path d="M84 8C66 46 40 50 8 40M20 29 7 40l14 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+      </p>
+    </div>
+  </section>
+
+  <section class="stack" aria-label="Tools I use">
+    <div class="wrap stack-in">
+      <p>Tools I use</p>
+      <div class="belt"><ul id="belt">
+        <li>React</li><li>React Native</li><li>TypeScript</li><li>Node.js</li><li>C#</li><li>.NET MAUI</li><li>Expo</li><li>Firebase</li><li>Google Maps</li><li>Cloudflare Workers</li><li>SQLite</li>
+      </ul></div>
+      <button class="icon-btn ring" id="belt-btn" type="button" aria-label="Pause the moving list"><svg><use href="#i-pause"/></svg></button>
+    </div>
+  </section>
+
+  <section class="wrap section" id="work">
+    <header class="head">
+      <h2>Selected work<i class="stop"></i></h2>
+      <p>Two Android apps for people in Batangas. Both demos below run in your browser.</p>
+    </header>
+
+    <div class="case">
+      <div class="case-tabs" role="tablist" aria-label="Projects">
+        <button role="tab" id="t-ewb" aria-controls="p-ewb" aria-selected="true">EWasBaha</button>
+        <button role="tab" id="t-bsc" aria-controls="p-bsc" aria-selected="false" tabindex="-1">Batangas Safety Companion</button>
+      </div>
+
+      <article class="case-panel" role="tabpanel" id="p-ewb" aria-labelledby="t-ewb">
+        <div class="case-copy">
+          <p class="kind">School project for Barangay Cuta</p>
+          <h3>EWasBaha</h3>
+          <h4>Which way out stays dry?</h4>
+          <p>A flood early-warning app for Android. Residents see a live flood map, get weather alerts, report floods with a photo and find the safest walk to an evacuation center.</p>
+          <p>Try it: move the starting point and compare the shortest path with the safest one.</p>
+          <ul class="tags"><li>C#</li><li>.NET MAUI</li><li>Firebase</li><li>Google Maps</li><li>SQLite</li></ul>
+          <button class="btn btn-line" type="button" data-dialog="d-ewb">Read the case study</button>
+        </div>
+        <div class="stage stage-green">
+          <div class="seg" role="tablist" aria-label="EWasBaha views">
+            <button role="tab" id="s-ewb1" aria-controls="v-ewb1" aria-selected="true">Route demo</button>
+            <button role="tab" id="s-ewb2" aria-controls="v-ewb2" aria-selected="false" tabindex="-1">System flow</button>
+            <button role="tab" id="s-ewb3" aria-controls="v-ewb3" aria-selected="false" tabindex="-1">Features</button>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-ewb1" aria-labelledby="s-ewb1">
+            <div class="card mapcard">
+              <div class="mapcard-top">
+                <div class="toggle" role="group" aria-label="Path type">
+                  <button type="button" data-mode="safe" aria-pressed="true">Safest</button>
+                  <button type="button" data-mode="short" aria-pressed="false">Shortest</button>
+                </div>
+                <button class="link" type="button" id="map-move">Move start</button>
+              </div>
+              <svg id="zone-map" viewBox="-6 -6 352 330" role="img" aria-label="Sample flood zone map with a walking route to an evacuation center">
+                <polygon data-outline points="118,7 210,19 280,74 335,82 315,152 254,182 291,270 228,295 158,313 77,299 24,258 8,207 12,123 48,33"/>
+                <polygon class="z-safe" data-cost="0.9" points="23,73 64,49 97,75 90,116 23,123"/>
+                <polygon class="z-safe" data-cost="0.9" points="16,166 57,149 96,175 89,234 20,240 10,195"/>
+                <polygon class="z-mild" data-cost="5" points="89,32 123,10 178,23 165,60 96,73"/>
+                <polygon class="z-mild" data-cost="5" points="100,117 163,83 202,116 186,169 114,177 97,147"/>
+                <polygon class="z-danger" data-cost="14" points="224,149 260,132 284,157 270,181 225,193 212,173"/>
+                <polygon class="z-danger" data-cost="14" points="202,250 252,233 284,258 260,291 179,283"/>
+                <polyline id="zone-path-bg"/><polyline id="zone-path"/>
+                <g class="evac" data-evac="72,90"><rect x="64" y="82" width="16" height="16" rx="4"/><path d="M72 86v8M68 90h8"/></g>
+                <g class="evac" data-evac="40,190"><rect x="32" y="182" width="16" height="16" rx="4"/><path d="M40 186v8M36 190h8"/></g>
+                <g class="evac" data-evac="62,212"><rect x="54" y="204" width="16" height="16" rx="4"/><path d="M62 208v8M58 212h8"/></g>
+                <circle id="zone-start" r="7"/>
+              </svg>
+              <ul class="legend"><li class="l-safe">Safe</li><li class="l-mild">Mild</li><li class="l-danger">Danger</li><li class="l-evac">Evacuation center</li></ul>
+              <p class="readout" id="zone-readout" aria-live="polite"></p>
+            </div>
+            <p class="note">Interactive demo with sample zones</p>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-ewb2" aria-labelledby="s-ewb2" hidden>
+            <div class="flow">
+              <div class="card node"><h5>Open-Meteo</h5><p>Weather and rain data.</p></div>
+              <p class="wire down">weather</p>
+              <div class="card node"><h5>Resident app</h5><p>Flood map, safe routes and photo reports. SQLite keeps reports on the phone when it is offline.</p></div>
+              <p class="wire down up">reports and alerts, both ways</p>
+              <div class="card node node-hub"><h5>Firebase</h5><p>Sign-in, plus Firestore for shared reports and alerts, with rules for each role.</p></div>
+              <p class="wire up">alerts for every resident</p>
+              <div class="card node"><h5>Barangay staff</h5><p>Admin panel with a staff-only sign-in.</p></div>
+            </div>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-ewb3" aria-labelledby="s-ewb3" hidden>
+            <img class="shot-wide" src="img/ewb-1.webp" width="690" height="518" loading="lazy" alt="EWasBaha cover showing the Barangay Cuta flood map with safe, mild and danger zones">
+            <img class="shot-wide" src="img/ewb-2.webp" width="690" height="518" loading="lazy" alt="Six EWasBaha features: flood situation, safe routes, report flood, safety tips, hotlines and notifications">
+          </div>
+        </div>
+      </article>
+
+      <article class="case-panel" role="tabpanel" id="p-bsc" aria-labelledby="t-bsc" hidden>
+        <div class="case-copy">
+          <p class="kind">Android prototype for foreign visitors</p>
+          <h3>Batangas Safety Companion</h3>
+          <h4>What still works when the signal drops?</h4>
+          <p>A travel safety app that finds your town by GPS, then shows volcano, rain and typhoon alerts, weather, emergency contacts and a local guide for 34 towns, in five languages.</p>
+          <p>Try it: switch the connection off and see what stays on the phone.</p>
+          <ul class="tags"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Cloudflare Workers</li></ul>
+          <button class="btn btn-line" type="button" data-dialog="d-bsc">Read the case study</button>
+        </div>
+        <div class="stage stage-blue">
+          <div class="seg" role="tablist" aria-label="Batangas Safety Companion views">
+            <button role="tab" id="s-bsc1" aria-controls="v-bsc1" aria-selected="true">Offline demo</button>
+            <button role="tab" id="s-bsc2" aria-controls="v-bsc2" aria-selected="false" tabindex="-1">Phrase cards</button>
+            <button role="tab" id="s-bsc3" aria-controls="v-bsc3" aria-selected="false" tabindex="-1">Screens</button>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-bsc1" aria-labelledby="s-bsc1">
+            <div class="phone" id="offline-demo">
+              <div class="phone-top"><b>Batangas City</b>
+                <button class="switch" type="button" role="switch" aria-checked="true" id="net"><span>Online</span><i></i></button>
+              </div>
+              <div class="alert" id="alert-card" aria-live="polite">
+                <b class="alert-title"></b><p class="alert-body"></p><small class="alert-src"></small>
+              </div>
+              <div class="emer"><b>Emergency contacts</b>
+                <ul><li><span>National emergency hotline</span><em>911</em></li><li><span>Hospitals, police, fire, embassies</span><em>On phone</em></li></ul>
+                <small>Saved on your phone. No signal needed to look them up.</small>
+              </div>
+            </div>
+            <p class="note">Interactive demo with sample data</p>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-bsc2" aria-labelledby="s-bsc2" hidden>
+            <div class="phone">
+              <div class="langs" role="group" aria-label="Your language" id="langs">
+                <button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="ko" lang="ko" aria-pressed="false">한국어</button><button type="button" data-l="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-l="zh" lang="zh-Hans" aria-pressed="false">中文</button><button type="button" data-l="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+              </div>
+              <ul class="phrases" id="phrases"></ul>
+              <div class="say" aria-live="polite"><small>Show this to a local</small><p id="say" lang="fil"></p></div>
+            </div>
+            <p class="note">Interactive demo with sample phrases</p>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-bsc3" aria-labelledby="s-bsc3" hidden>
+            <div class="shots" tabindex="0" role="group" aria-label="App screenshots, scroll sideways">
+              <img src="img/bsc-3.webp" width="520" height="804" loading="lazy" alt="Home screen with emergency, weather, guide and phrase cards, and a Taal Volcano alert">
+              <img src="img/bsc-2.webp" width="520" height="804" loading="lazy" alt="Rain and typhoon alert cards with their source and update time">
+              <img src="img/bsc-4.webp" width="520" height="804" loading="lazy" alt="Hospital list with call and map buttons">
+              <img src="img/bsc-5.webp" width="520" height="804" loading="lazy" alt="Seven-day weather forecast">
+              <img src="img/bsc-1.webp" width="520" height="804" loading="lazy" alt="Welcome screen explaining safety alerts, emergency, weather and guide">
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="skills">
+    <header class="head"><h2>What I can build for you<i class="stop"></i></h2></header>
+    <div class="skills">
+      <div><h3>Mobile apps</h3><p>React Native, Expo, C#, .NET MAUI, Xamarin, Android</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
+      <div><h3>Websites</h3><p>React, TypeScript, JavaScript, HTML5, CSS, responsive layouts</p><p class="seen"></p></div>
+      <div><h3>Backend and data</h3><p>Node.js, Firebase, Firestore, SQLite, Cloudflare Workers, API integration</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
+      <div><h3>Maps and location</h3><p>Google Maps, GPS, zone maps, route finding</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
+    </div>
+  </section>
+
+  <section class="wrap section about" id="about">
+    <button class="intro" type="button" data-video aria-label="Play my 34-second intro video">
+      <svg viewBox="0 0 160 110" shape-rendering="crispEdges" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+        <rect width="160" height="110" fill="#12241E"/>
+        <g fill="#1D3A2F"><path d="M0 78h20v-6h14v-8h12v-8h10v8h10v6h16v-10h10v-8h8v-8h10v-6h8v6h6v8h10v10h12v8h14v40H0z"/></g>
+        <g fill="#2A5443"><path d="M0 92h30v-4h34v4h40v-4h30v4h26v18H0z"/></g>
+        <g fill="#FFC629"><path d="M112 14h12v2h4v4h2v12h-2v4h-4v2h-12v-2h-4v-4h-2V20h2v-4h4z"/></g>
+        <g fill="#F5F6F1" opacity=".5"><path d="M20 20h2v2h-2zM48 12h2v2h-2zM70 30h2v2h-2zM34 40h2v2h-2zM90 18h2v2h-2zM148 44h2v2h-2z"/></g>
+      </svg>
+      <span class="intro-play"><svg><use href="#i-play"/></svg></span>
+      <span class="intro-label">Meet me in 34 seconds</span>
+    </button>
+    <div class="about-copy">
+      <h2>About me<i class="stop"></i></h2>
+      <p>I'm Sean, a web and mobile app developer from the Philippines. I build websites from scratch with React on the front end and Node.js on the back end, and phone apps with React Native or C#.</p>
+      <p>Both of my recent apps are for moments when something is going wrong outside and a person needs a clear answer from their phone. I care about clean code, clear communication and apps that work on real phones.</p>
+      <dl>
+        <div><dt>Studied at</dt><dd>Batangas State University<br>STI College Batangas</dd></div>
+        <div><dt>Languages</dt><dd>English (native or bilingual)</dd></div>
+        <div><dt>Time zone</dt><dd>UTC+8, Manila <span data-clock></span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap section" id="process">
+    <header class="head"><h2>How I work<i class="stop"></i></h2></header>
+    <ol class="steps">
+      <li><h3>I listen</h3><p>Message me with your idea. I reply with a plan and a timeline.</p></li>
+      <li><h3>I keep you updated</h3><p>You hear from me along the way, so you always know where the project stands.</p></li>
+      <li><h3>I deliver on time</h3><p>You get something clean, fast and easy to use that works for your business.</p></li>
+    </ol>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <h2>Got a project<br>in mind?</h2>
+      <div>
+        <p>Send me a message on Upwork and let's build it together.</p>
+        <a class="btn btn-ink" href="https://www.upwork.com/freelancers/~01f937bda1af7749e6" target="_blank" rel="noopener">Message me on Upwork <svg><use href="#i-out"/></svg></a>
+      </div>
+    </div>
+    <canvas id="scene" width="360" height="92" role="img" aria-label="Pixel art of Taal Volcano on its lake at sunset, with an outrigger boat passing"></canvas>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Sean Calvin</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<dialog id="d-ewb" class="sheet" aria-labelledby="d-ewb-h">
+  <button class="icon-btn sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <h2 id="d-ewb-h">EWasBaha</h2>
+  <p class="lede">A flood early-warning and safe route app for Barangay Cuta, built as a school project.</p>
+  <h3>The problem</h3>
+  <p>During a flood, the shortest way to an evacuation center can run straight through deep water. Residents need to know which areas are flooded and which path avoids them.</p>
+  <h3>What I built</h3>
+  <ul>
+    <li>A live flood-zone map with Safe, Mild and Danger levels.</li>
+    <li>Safe Routes, which guides people to the nearest evacuation center around high-risk zones.</li>
+    <li>Flood reports with a photo, weather-based alerts and one-tap hotlines.</li>
+    <li>An admin panel so barangay staff can send an alert to every resident.</li>
+  </ul>
+  <h3>How the route finder works</h3>
+  <p>The barangay is split into a 55 by 55 grid. Each cell costs more to cross in a riskier zone. Dijkstra's algorithm finds the lowest-risk path to every evacuation center, and the best one wins.</p>
+  <h3>Built with</h3>
+  <p>C# and .NET MAUI for Android, Google Maps, Firebase Auth and Firestore for shared reports, SQLite for offline data, and Open-Meteo for weather.</p>
+</dialog>
+
+<dialog id="d-bsc" class="sheet" aria-labelledby="d-bsc-h">
+  <button class="icon-btn sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <h2 id="d-bsc-h">Batangas Safety Companion</h2>
+  <p class="lede">An Android safety app prototype for foreign visitors in Batangas, Philippines.</p>
+  <h3>The problem</h3>
+  <p>A visitor may not know the town they are in, the local hotlines or the language. Alerts come from several official sources, and mobile signal is not guaranteed.</p>
+  <h3>What I built</h3>
+  <ul>
+    <li>Town detection by GPS, with a manual choice for people who prefer it.</li>
+    <li>Taal Volcano alerts, rain and typhoon warnings, weather and push notifications.</li>
+    <li>Emergency contacts that work offline.</li>
+    <li>A local guide for 34 towns and phrase cards for talking with locals.</li>
+    <li>Five languages: English, Korean, Japanese, Chinese and Hindi.</li>
+  </ul>
+  <h3>Being honest about data</h3>
+  <p>Every alert shows its source and when it was last updated. If the app cannot check the data, it says so instead of showing an old alert as if it were current.</p>
+  <h3>Built with</h3>
+  <p>Expo, React Native, TypeScript and Cloudflare Workers.</p>
+</dialog>
+
+<dialog id="d-video" class="video" aria-label="Intro video">
+  <button class="icon-btn sheet-x" type="button" data-close aria-label="Close video"><svg><use href="#i-close"/></svg></button>
+  <div class="video-box" id="video-box"></div>
+</dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>
