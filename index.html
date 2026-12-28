@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -125,12 +125,13 @@
   <section class="wrap section" id="work">
     <header class="head">
       <h2>Selected work<i class="stop"></i></h2>
-      <p>Two Android apps for people in Batangas. Both demos below run in your browser.</p>
+      <p>Two Android apps for people in Batangas and a live website for couples. All three demos run in your browser.</p>
     </header>
 
     <div class="case">
       <div class="case-tabs" role="tablist" aria-label="Projects">
         <button role="tab" id="t-ewb" aria-controls="p-ewb" aria-selected="true">EWasBaha</button>
+        <button role="tab" id="t-sf" aria-controls="p-sf" aria-selected="false" tabindex="-1">Same Frame</button>
         <button role="tab" id="t-bsc" aria-controls="p-bsc" aria-selected="false" tabindex="-1">Batangas Safety Companion</button>
       </div>
 
@@ -195,6 +196,66 @@
           <div class="view" role="tabpanel" id="v-ewb3" aria-labelledby="s-ewb3" hidden>
             <img class="shot-wide" src="img/ewb-1.webp" width="690" height="518" loading="lazy" alt="EWasBaha cover showing the Barangay Cuta flood map with safe, mild and danger zones">
             <img class="shot-wide" src="img/ewb-2.webp" width="690" height="518" loading="lazy" alt="Six EWasBaha features: flood situation, safe routes, report flood, safety tips, hotlines and notifications">
+          </div>
+        </div>
+      </article>
+
+      <article class="case-panel" role="tabpanel" id="p-sf" aria-labelledby="t-sf" hidden>
+        <div class="case-copy">
+          <p class="kind">Live website for long-distance couples</p>
+          <h3>Same Frame</h3>
+          <h4>How do two cities share a photobooth?</h4>
+          <p>Two people open the same booth on their own phones or computers. They see each other live, one countdown takes both photos, and they decorate the strip together. Then each of them saves the photo and a video of them posing.</p>
+          <p>Try it: change the frame, then take four new photos.</p>
+          <p class="made">AI-assisted code and art</p>
+          <ul class="tags"><li>JavaScript</li><li>WebRTC</li><li>PeerJS</li><li>Canvas</li><li>CSS</li></ul>
+          <div class="case-row">
+            <a class="btn btn-solid" href="https://sean08255.github.io/same-frame/" target="_blank" rel="noopener">Open Same Frame <svg><use href="#i-out"/></svg></a>
+            <button class="btn btn-line" type="button" data-dialog="d-sf">Read the case study</button>
+          </div>
+        </div>
+        <div class="stage stage-red">
+          <div class="seg" role="tablist" aria-label="Same Frame views">
+            <button role="tab" id="s-sf1" aria-controls="v-sf1" aria-selected="true">Frame demo</button>
+            <button role="tab" id="s-sf2" aria-controls="v-sf2" aria-selected="false" tabindex="-1">How it links</button>
+            <button role="tab" id="s-sf3" aria-controls="v-sf3" aria-selected="false" tabindex="-1">Screens</button>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-sf1" aria-labelledby="s-sf1">
+            <div class="card booth">
+              <canvas id="strip" width="360" height="1080" role="img" aria-label="A photo strip with four frames of a drawn couple, posing side by side from two different rooms"></canvas>
+              <div class="booth-kit">
+                <h5 id="sf-c">Colour</h5>
+                <div class="dabs" id="strip-colours" role="group" aria-labelledby="sf-c"></div>
+                <h5 id="sf-p">Pattern</h5>
+                <div class="chips" id="strip-patterns" role="group" aria-labelledby="sf-p"></div>
+                <h5 id="sf-e">Photo edges</h5>
+                <div class="chips" id="strip-edges" role="group" aria-labelledby="sf-e"></div>
+              </div>
+              <button class="btn btn-solid btn-sm" id="strip-shoot" type="button">Take photos</button>
+            </div>
+            <p class="note" id="strip-note" aria-live="polite">Interactive demo with a drawn couple</p>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-sf2" aria-labelledby="s-sf2" hidden>
+            <div class="flow">
+              <div class="card node"><h5>PeerJS</h5><p>A free service that helps the two browsers find each other.</p></div>
+              <p class="wire down">introduces them</p>
+              <div class="card node node-hub"><h5>Direct link</h5><p>WebRTC, encrypted between the two devices. No server stores the photos.</p></div>
+              <p class="wire down up">live video, photos and edits, both ways</p>
+              <div class="card node"><h5>Both browsers</h5><p>Match their clocks, take the photo at the same moment and keep one strip in step on both screens.</p></div>
+              <p class="wire down">saves</p>
+              <div class="card node"><h5>Strip, GIF and video</h5><p>Made on the device itself, with nothing to upload.</p></div>
+            </div>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-sf3" aria-labelledby="s-sf3" hidden>
+            <div class="shots" tabindex="0" role="group" aria-label="Website screenshots, scroll sideways">
+              <img src="img/sf-1.webp" width="520" height="1040" loading="lazy" alt="The booth on a phone during the countdown, with both people side by side and a prompt to lean in until their heads touch">
+              <img src="img/sf-2.webp" width="520" height="1040" loading="lazy" alt="The finished strip in a lilac heart frame, with colour and pattern choices below it">
+              <img src="img/sf-3.webp" width="520" height="1040" loading="lazy" alt="Four photos in an airmail frame with both people's local times and a heart sticker">
+              <img src="img/sf-4.webp" width="520" height="1040" loading="lazy" alt="The Same Frame home page with a button to open a booth">
+            </div>
           </div>
         </div>
       </article>
@@ -311,7 +372,7 @@
     <header class="head"><h2>What I can build for you<i class="stop"></i></h2></header>
     <div class="skills">
       <div><h3>Mobile apps</h3><p>React Native, Expo, C#, .NET MAUI, Xamarin, Android</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
-      <div><h3>Websites</h3><p>React, TypeScript, JavaScript, HTML5, CSS, responsive layouts</p><p class="seen"></p></div>
+      <div><h3>Websites</h3><p>React, TypeScript, JavaScript, HTML5, CSS, responsive layouts</p><p class="seen"><a href="#work" data-open="t-sf">Same Frame</a></p></div>
       <div><h3>Backend and data</h3><p>Node.js, Firebase, Firestore, SQLite, Cloudflare Workers, API integration</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
       <div><h3>Maps and location</h3><p>Google Maps, GPS, zone maps, route finding</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
       <div><h3>Games</h3><p>Godot Engine, GDScript, 2D games for Windows and Android</p><p class="seen"><a href="#games">Look Both Ways</a><a href="#games">Goodnight, Hob</a><a href="#games">Leave the Light On</a></p></div>
@@ -333,7 +394,7 @@
     <div class="about-copy">
       <h2>About me<i class="stop"></i></h2>
       <p>I'm Sean, a web and mobile app developer from the Philippines. I build websites from scratch with React on the front end and Node.js on the back end, and phone apps with React Native or C#.</p>
-      <p>Both of my recent apps are for moments when something is going wrong outside and a person needs a clear answer from their phone. I care about clean code, clear communication and apps that work on real phones.</p>
+      <p>Both of my Android apps are for moments when something is going wrong outside and a person needs a clear answer from their phone. I care about clean code, clear communication and apps that work on real phones.</p>
       <dl>
         <div><dt>Studied at</dt><dd>Batangas State University<br>STI College Batangas</dd></div>
         <div><dt>Languages</dt><dd>English (native or bilingual)</dd></div>
@@ -389,6 +450,28 @@
   <p>C# and .NET MAUI for Android, Google Maps, Firebase Auth and Firestore for shared reports, SQLite for offline data, and Open-Meteo for weather.</p>
 </dialog>
 
+<dialog id="d-sf" class="sheet" aria-labelledby="d-sf-h">
+  <button class="icon-btn sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <h2 id="d-sf-h">Same Frame</h2>
+  <p class="lede">A live photobooth for couples in two different places. It works in the browser, with no app and no sign-up.</p>
+  <h3>The problem</h3>
+  <p>Couples who live far apart can call each other, but a screenshot of a call isn't much of a keepsake. Same Frame gives them a photo strip they made together, at the same moment.</p>
+  <h3>What I built</h3>
+  <ul>
+    <li>A booth you share with one link. Both people see each other live, side by side.</li>
+    <li>One countdown on both screens, with a pose for each shot, like leaning in until your heads touch.</li>
+    <li>A video of both people posing, which plays inside the finished strip.</li>
+    <li>A frame maker, stickers, filters and captions that both people edit at the same time.</li>
+    <li>Strips, grids, postcards, GIFs and MP4 videos, saved from either device.</li>
+  </ul>
+  <h3>How both cameras stay in step</h3>
+  <p>Two devices rarely agree on the time. The browsers swap quick messages to measure the difference between their clocks, then both count down to the same moment. If someone reloads the page or drops out, they come back in and get the photos back from the other person.</p>
+  <h3>Being honest about privacy</h3>
+  <p>Photos and videos go straight from one device to the other, and no server stores them. The home page says so in plain words, and also says what the connection services can see. A few strict networks block direct links, and the booth tells both people when that happens.</p>
+  <h3>Built with</h3>
+  <p>Plain HTML, CSS and JavaScript, WebRTC through PeerJS, and Canvas for the prints. I made the code and art with AI assistance.</p>
+</dialog>
+
 <dialog id="d-bsc" class="sheet" aria-labelledby="d-bsc-h">
   <button class="icon-btn sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
   <h2 id="d-bsc-h">Batangas Safety Companion</h2>
@@ -414,6 +497,6 @@
   <div class="video-box" id="video-box"></div>
 </dialog>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
