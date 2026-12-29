@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sean Calvin | React & React Native Developer</title>
-<meta name="description" content="Sean Calvin builds websites and mobile apps with React, React Native, Node.js and C#. Based in the Philippines and available on Upwork.">
-<meta property="og:title" content="Sean Calvin | React & React Native Developer">
-<meta property="og:description" content="Websites and mobile apps built with React, React Native, Node.js and C#.">
+<title>Sean Calvin | Websites, Shop Systems, Mobile Apps & Games</title>
+<meta name="description" content="Sean Calvin builds websites, booking systems and shop systems for small businesses, plus mobile apps and games. Based in the Philippines and available on Upwork.">
+<meta property="og:title" content="Sean Calvin | Websites and systems for small businesses">
+<meta property="og:description" content="Booking systems, shop systems and websites you can try right on the page. Mobile apps and games too.">
+<meta property="og:url" content="https://sean08255.github.io/portfolio/">
+<meta property="og:image" content="https://sean08255.github.io/portfolio/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sean Calvin, websites and systems for small businesses, beside pictures of four projects">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F5F6F1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312241E'/%3E%3Cpath d='M20 10h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-7' fill='none' stroke='%23F5F6F1' stroke-width='3.4'/%3E%3Ccircle cx='24' cy='22' r='2.6' fill='%23FFC629'/%3E%3C/svg%3E">
@@ -21,7 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Londrina+Sketch&display=swap&text=Look%20Both%20Ways!WOFBNKGoodnight,%20Hob" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -64,8 +71,8 @@
   <section class="hero wrap" id="top">
     <div class="hero-copy">
       <p class="avail"><span class="dot"></span>Open for projects, 30+ hours a week</p>
-      <h1>Sean<br>Calvin<i class="stop"></i></h1>
-      <p class="role">React and React Native developer. I build websites and mobile apps that hold up on real phones.</p>
+      <h1>Websites and systems for small businesses<i class="stop"></i></h1>
+      <p class="role">I'm Sean Calvin, a React developer. I build booking systems, stock and sales systems, and websites. I also make mobile apps and games.</p>
       <div class="row">
         <a class="btn btn-solid" href="#work">See my work <svg><use href="#i-down"/></svg></a>
         <button class="btn btn-line" type="button" data-video><svg><use href="#i-play"/></svg> Watch my intro</button>
@@ -125,79 +132,77 @@
   <section class="wrap section" id="work">
     <header class="head">
       <h2>Selected work<i class="stop"></i></h2>
-      <p>Two Android apps for people in Batangas, two systems for shops and a photobooth for couples. All five demos run in your browser.</p>
+      <p>Two systems for shops, two websites and two Android apps. Pick one to try it. The whole site changes color with it.</p>
     </header>
 
     <div class="case">
       <div class="case-tabs" role="tablist" aria-label="Projects">
-        <button role="tab" id="t-ewb" aria-controls="p-ewb" aria-selected="true">EWasBaha</button>
-        <button role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" tabindex="-1">Cloud Counter</button>
-        <button role="tab" id="t-gs" aria-controls="p-gs" aria-selected="false" tabindex="-1">Good Side</button>
-        <button role="tab" id="t-sf" aria-controls="p-sf" aria-selected="false" tabindex="-1">Same Frame</button>
-        <button role="tab" id="t-bsc" aria-controls="p-bsc" aria-selected="false" tabindex="-1">Batangas Safety Companion</button>
+        <button role="tab" id="t-gs" data-slug="good-side" aria-controls="p-gs" aria-selected="true"><img src="img/gs-card.webp" width="400" height="300" alt=""><b>Good Side</b><span>Barbershop booking</span></button>
+        <button role="tab" id="t-cc" data-slug="cloud-counter" aria-controls="p-cc" aria-selected="false" tabindex="-1"><img src="img/cc-card.webp" width="400" height="300" alt=""><b>Cloud Counter</b><span>Stock and sales</span></button>
+        <button role="tab" id="t-mal" data-slug="malapot" aria-controls="p-mal" aria-selected="false" tabindex="-1"><img src="img/mal-card.webp" width="400" height="300" alt=""><b>Malapot</b><span>Restaurant website</span></button>
+        <button role="tab" id="t-sf" data-slug="same-frame" aria-controls="p-sf" aria-selected="false" tabindex="-1"><img src="img/sf-card.webp" width="400" height="300" alt=""><b>Same Frame</b><span>Online photobooth</span></button>
+        <button role="tab" id="t-ewb" data-slug="ewasbaha" aria-controls="p-ewb" aria-selected="false" tabindex="-1"><img src="img/ewb-card.webp" width="400" height="300" alt=""><b>EWasBaha</b><span>Flood alert app</span></button>
+        <button role="tab" id="t-bsc" data-slug="batangas-safety" aria-controls="p-bsc" aria-selected="false" tabindex="-1"><img src="img/bsc-card.webp" width="400" height="300" alt=""><b>Batangas Safety Companion</b><span>Travel safety app</span></button>
       </div>
 
-      <article class="case-panel" role="tabpanel" id="p-ewb" aria-labelledby="t-ewb">
+      <article class="case-panel" role="tabpanel" id="p-gs" aria-labelledby="t-gs">
         <div class="case-copy">
-          <p class="kind">School project for Barangay Cuta</p>
-          <h3>EWasBaha</h3>
-          <h4>Which way out stays dry?</h4>
-          <p>A flood early-warning app for Android. Residents see a live flood map, get weather alerts, report floods with a photo and find the safest walk to an evacuation center.</p>
-          <p>Try it: move the starting point and compare the shortest path with the safest one.</p>
-          <ul class="tags"><li>C#</li><li>.NET MAUI</li><li>Firebase</li><li>Google Maps</li><li>SQLite</li></ul>
-          <button class="btn btn-line" type="button" data-dialog="d-ewb">Read the case study</button>
+          <p class="kind">Booking system for barbershops</p>
+          <h3>Good Side</h3>
+          <h4>Someone walks in. Who's free first?</h4>
+          <p>Customers book a barber, a time and even a haircut from their phone. Walk-ins go into the same schedule, so nobody gets double-booked. The owner sees income, busy hours and what to pay each barber.</p>
+          <p>Try it: pick a service and add a <span class="nb">walk-in</span>. It takes the first gap that fits.</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Hono</li><li>SQLite</li><li>Cloudflare Workers</li></ul>
+          <div class="case-row">
+            <a class="btn btn-solid" href="https://sean08255.github.io/good-side/" target="_blank" rel="noopener">Open the full demo <svg><use href="#i-out"/></svg></a>
+            <button class="btn btn-line" type="button" data-dialog="d-gs">Read the case study</button>
+          </div>
         </div>
-        <div class="stage stage-green">
-          <div class="seg" role="tablist" aria-label="EWasBaha views">
-            <button role="tab" id="s-ewb1" aria-controls="v-ewb1" aria-selected="true">Route demo</button>
-            <button role="tab" id="s-ewb2" aria-controls="v-ewb2" aria-selected="false" tabindex="-1">System flow</button>
-            <button role="tab" id="s-ewb3" aria-controls="v-ewb3" aria-selected="false" tabindex="-1">Features</button>
+        <div class="stage stage-sand">
+          <div class="seg" role="tablist" aria-label="Good Side views">
+            <button role="tab" id="s-gs1" aria-controls="v-gs1" aria-selected="true">Walk-in demo</button>
+            <button role="tab" id="s-gs2" aria-controls="v-gs2" aria-selected="false" tabindex="-1">System flow</button>
+            <button role="tab" id="s-gs3" aria-controls="v-gs3" aria-selected="false" tabindex="-1">Screens</button>
           </div>
 
-          <div class="view" role="tabpanel" id="v-ewb1" aria-labelledby="s-ewb1">
-            <div class="card mapcard">
-              <div class="mapcard-top">
-                <div class="toggle" role="group" aria-label="Path type">
-                  <button type="button" data-mode="safe" aria-pressed="true">Safest</button>
-                  <button type="button" data-mode="short" aria-pressed="false">Shortest</button>
-                </div>
-                <button class="link" type="button" id="map-move">Move start</button>
+          <div class="view" role="tabpanel" id="v-gs1" aria-labelledby="s-gs1">
+            <div class="card chairs" id="chairs">
+              <div class="race-top"><h5>This afternoon</h5><button class="link" type="button" id="chairs-reset">Start over</button></div>
+              <div class="hours" aria-hidden="true"><span>1 PM</span><span>2</span><span>3</span><span>4 PM</span></div>
+              <div id="chairs-rows"></div>
+              <ul class="legend"><li class="l-online">Booked online</li><li class="l-walk">Walk-in</li></ul>
+              <div class="cuts" id="chairs-cuts" role="group" aria-label="Service">
+                <button type="button" data-cut="15" aria-pressed="false">Beard trim<small>15 min</small></button>
+                <button type="button" data-cut="30" aria-pressed="true">Haircut<small>30 min</small></button>
+                <button type="button" data-cut="45" aria-pressed="false">Skin fade<small>45 min</small></button>
               </div>
-              <svg id="zone-map" viewBox="-6 -6 352 330" role="img" aria-label="Sample flood zone map with a walking route to an evacuation center">
-                <polygon data-outline points="118,7 210,19 280,74 335,82 315,152 254,182 291,270 228,295 158,313 77,299 24,258 8,207 12,123 48,33"/>
-                <polygon class="z-safe" data-cost="0.9" points="23,73 64,49 97,75 90,116 23,123"/>
-                <polygon class="z-safe" data-cost="0.9" points="16,166 57,149 96,175 89,234 20,240 10,195"/>
-                <polygon class="z-mild" data-cost="5" points="89,32 123,10 178,23 165,60 96,73"/>
-                <polygon class="z-mild" data-cost="5" points="100,117 163,83 202,116 186,169 114,177 97,147"/>
-                <polygon class="z-danger" data-cost="14" points="224,149 260,132 284,157 270,181 225,193 212,173"/>
-                <polygon class="z-danger" data-cost="14" points="202,250 252,233 284,258 260,291 179,283"/>
-                <polyline id="zone-path-bg"/><polyline id="zone-path"/>
-                <g class="evac" data-evac="72,90"><rect x="64" y="82" width="16" height="16" rx="4"/><path d="M72 86v8M68 90h8"/></g>
-                <g class="evac" data-evac="40,190"><rect x="32" y="182" width="16" height="16" rx="4"/><path d="M40 186v8M36 190h8"/></g>
-                <g class="evac" data-evac="62,212"><rect x="54" y="204" width="16" height="16" rx="4"/><path d="M62 208v8M58 212h8"/></g>
-                <circle id="zone-start" r="7"/>
-              </svg>
-              <ul class="legend"><li class="l-safe">Safe</li><li class="l-mild">Mild</li><li class="l-danger">Danger</li><li class="l-evac">Evacuation center</li></ul>
-              <p class="readout" id="zone-readout" aria-live="polite"></p>
+              <button class="btn btn-solid" type="button" id="chairs-walk">Add a walk-in</button>
+              <button class="btn btn-line" type="button" id="chairs-online">Someone books online</button>
+              <p class="readout" id="chairs-log" aria-live="polite">Pick a service, then add a walk-in.</p>
             </div>
-            <p class="note">Interactive demo with sample zones</p>
+            <p class="note">Interactive demo with sample bookings</p>
           </div>
 
-          <div class="view" role="tabpanel" id="v-ewb2" aria-labelledby="s-ewb2" hidden>
+          <div class="view" role="tabpanel" id="v-gs2" aria-labelledby="s-gs2" hidden>
             <div class="flow">
-              <div class="card node"><h5>Open-Meteo</h5><p>Weather and rain data.</p></div>
-              <p class="wire down">weather</p>
-              <div class="card node"><h5>Resident app</h5><p>Flood map, safe routes and photo reports. SQLite keeps reports on the phone when it is offline.</p></div>
-              <p class="wire down up">reports and alerts, both ways</p>
-              <div class="card node node-hub"><h5>Firebase</h5><p>Sign-in, plus Firestore for shared reports and alerts, with rules for each role.</p></div>
-              <p class="wire up">alerts for every resident</p>
-              <div class="card node"><h5>Barangay staff</h5><p>Admin panel with a staff-only sign-in.</p></div>
+              <div class="card node"><h5>Customer's phone</h5><p>Pick a service, a barber and an open time. A private link changes or cancels it later.</p></div>
+              <p class="wire down up">open times out, bookings in</p>
+              <div class="card node node-hub"><h5>Shop server</h5><p>TypeScript and Hono, on Node.js or Cloudflare Workers. It checks the hours, days off and what each barber does.</p></div>
+              <p class="wire down">saves the booking</p>
+              <div class="card node"><h5>Database</h5><p>SQLite on one computer or Cloudflare D1 online. Each day is split into 5-minute pieces, and a piece can hold only one booking.</p></div>
+              <p class="wire down">same schedule on every screen</p>
+              <div class="card node"><h5>The shop</h5><p>Staff add walk-ins, start and finish haircuts, and write down the payment. The owner gets the reports.</p></div>
             </div>
+            <p class="note">The public demo runs the same server code inside your browser.</p>
           </div>
 
-          <div class="view" role="tabpanel" id="v-ewb3" aria-labelledby="s-ewb3" hidden>
-            <img class="shot-wide" src="img/ewb-1.webp" width="690" height="518" loading="lazy" alt="EWasBaha cover showing the Barangay Cuta flood map with safe, mild and danger zones">
-            <img class="shot-wide" src="img/ewb-2.webp" width="690" height="518" loading="lazy" alt="Six EWasBaha features: flood situation, safe routes, report flood, safety tips, hotlines and notifications">
+          <div class="view" role="tabpanel" id="v-gs3" aria-labelledby="s-gs3" hidden>
+            <div class="shots" tabindex="0" role="group" aria-label="App screenshots, scroll sideways">
+              <img src="img/gs-1.webp" width="520" height="1040" loading="lazy" alt="The barbershop's front page on a phone, with a striped awning, an Open sign and the next free chair">
+              <img src="img/gs-2.webp" width="520" height="1040" loading="lazy" alt="Booking a haircut by picking a day, an open time and a numbered haircut drawing">
+              <img src="img/gs-3.webp" width="520" height="1040" loading="lazy" alt="The shop's schedule, showing who is in each chair and the day's bookings on a timeline">
+              <img src="img/gs-4.webp" width="520" height="1040" loading="lazy" alt="The owner's report with total income, tips, no-shows and a bar chart of income per day">
+            </div>
           </div>
         </div>
       </article>
@@ -260,64 +265,33 @@
         </div>
       </article>
 
-      <article class="case-panel" role="tabpanel" id="p-gs" aria-labelledby="t-gs" hidden>
+      <article class="case-panel" role="tabpanel" id="p-mal" aria-labelledby="t-mal" hidden>
         <div class="case-copy">
-          <p class="kind">Booking system for barbershops</p>
-          <h3>Good Side</h3>
-          <h4>Someone walks in. Who's free first?</h4>
-          <p>Customers book a barber, a time and even a haircut from their phone. Walk-ins go into the same schedule, so nobody gets double-booked. The owner sees income, busy hours and what to pay each barber.</p>
-          <p>Try it: pick a service and add a <span class="nb">walk-in</span>. It takes the first gap that fits.</p>
-          <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Hono</li><li>SQLite</li><li>Cloudflare Workers</li></ul>
+          <p class="kind">Sample website for a restaurant</p>
+          <h3>Malapot</h3>
+          <h4>Are they open, and what does it cost?</h4>
+          <p>A one-page site for a noodle soup house. It says if the kitchen is open right now, lists the menu with prices, and works out how many trays a party needs.</p>
+          <p>Try it: scroll the phone and add toppings to the bowl.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG drawings</li></ul>
           <div class="case-row">
-            <a class="btn btn-solid" href="https://sean08255.github.io/good-side/" target="_blank" rel="noopener">Open the full demo <svg><use href="#i-out"/></svg></a>
-            <button class="btn btn-line" type="button" data-dialog="d-gs">Read the case study</button>
+            <a class="btn btn-solid" href="malapot/" target="_blank" rel="noopener">Open the full site <svg><use href="#i-out"/></svg></a>
+            <button class="btn btn-line" type="button" data-dialog="d-mal">Read the case study</button>
           </div>
         </div>
-        <div class="stage stage-sand">
-          <div class="seg" role="tablist" aria-label="Good Side views">
-            <button role="tab" id="s-gs1" aria-controls="v-gs1" aria-selected="true">Walk-in demo</button>
-            <button role="tab" id="s-gs2" aria-controls="v-gs2" aria-selected="false" tabindex="-1">System flow</button>
-            <button role="tab" id="s-gs3" aria-controls="v-gs3" aria-selected="false" tabindex="-1">Screens</button>
+        <div class="stage stage-blue">
+          <div class="seg" role="tablist" aria-label="Malapot views">
+            <button role="tab" id="s-mal1" aria-controls="v-mal1" aria-selected="true">On a phone</button>
+            <button role="tab" id="s-mal2" aria-controls="v-mal2" aria-selected="false" tabindex="-1">On a computer</button>
           </div>
 
-          <div class="view" role="tabpanel" id="v-gs1" aria-labelledby="s-gs1">
-            <div class="card chairs" id="chairs">
-              <div class="race-top"><h5>This afternoon</h5><button class="link" type="button" id="chairs-reset">Start over</button></div>
-              <div class="hours" aria-hidden="true"><span>1 PM</span><span>2</span><span>3</span><span>4 PM</span></div>
-              <div id="chairs-rows"></div>
-              <ul class="legend"><li class="l-online">Booked online</li><li class="l-walk">Walk-in</li></ul>
-              <div class="cuts" id="chairs-cuts" role="group" aria-label="Service">
-                <button type="button" data-cut="15" aria-pressed="false">Beard trim<small>15 min</small></button>
-                <button type="button" data-cut="30" aria-pressed="true">Haircut<small>30 min</small></button>
-                <button type="button" data-cut="45" aria-pressed="false">Skin fade<small>45 min</small></button>
-              </div>
-              <button class="btn btn-solid" type="button" id="chairs-walk">Add a walk-in</button>
-              <button class="btn btn-line" type="button" id="chairs-online">Someone books online</button>
-              <p class="readout" id="chairs-log" aria-live="polite">Pick a service, then add a walk-in.</p>
-            </div>
-            <p class="note">Interactive demo with sample bookings</p>
+          <div class="view" role="tabpanel" id="v-mal1" aria-labelledby="s-mal1">
+            <div class="phone-live"><iframe src="malapot/" title="The Malapot website, running at phone size" loading="lazy"></iframe></div>
+            <p class="note">The real page, running at phone size</p>
           </div>
 
-          <div class="view" role="tabpanel" id="v-gs2" aria-labelledby="s-gs2" hidden>
-            <div class="flow">
-              <div class="card node"><h5>Customer's phone</h5><p>Pick a service, a barber and an open time. A private link changes or cancels it later.</p></div>
-              <p class="wire down up">open times out, bookings in</p>
-              <div class="card node node-hub"><h5>Shop server</h5><p>TypeScript and Hono, on Node.js or Cloudflare Workers. It checks the hours, days off and what each barber does.</p></div>
-              <p class="wire down">saves the booking</p>
-              <div class="card node"><h5>Database</h5><p>SQLite on one computer or Cloudflare D1 online. Each day is split into 5-minute pieces, and a piece can hold only one booking.</p></div>
-              <p class="wire down">same schedule on every screen</p>
-              <div class="card node"><h5>The shop</h5><p>Staff add walk-ins, start and finish haircuts, and write down the payment. The owner gets the reports.</p></div>
-            </div>
-            <p class="note">The public demo runs the same server code inside your browser.</p>
-          </div>
-
-          <div class="view" role="tabpanel" id="v-gs3" aria-labelledby="s-gs3" hidden>
-            <div class="shots" tabindex="0" role="group" aria-label="App screenshots, scroll sideways">
-              <img src="img/gs-1.webp" width="520" height="1040" loading="lazy" alt="The barbershop's front page on a phone, with a striped awning, an Open sign and the next free chair">
-              <img src="img/gs-2.webp" width="520" height="1040" loading="lazy" alt="Booking a haircut by picking a day, an open time and a numbered haircut drawing">
-              <img src="img/gs-3.webp" width="520" height="1040" loading="lazy" alt="The shop's schedule, showing who is in each chair and the day's bookings on a timeline">
-              <img src="img/gs-4.webp" width="520" height="1040" loading="lazy" alt="The owner's report with total income, tips, no-shows and a bar chart of income per day">
-            </div>
+          <div class="view" role="tabpanel" id="v-mal2" aria-labelledby="s-mal2" hidden>
+            <img class="shot-wide" src="img/mal-1.webp" width="1000" height="625" loading="lazy" alt="Top of the Malapot site on a computer: a bowl of thick noodle soup with a spoon standing in it, and buttons for toppings">
+            <img class="shot-wide" src="img/mal-2.webp" width="1000" height="625" loading="lazy" alt="The Malapot menu with prices in pesos">
           </div>
         </div>
       </article>
@@ -377,6 +351,71 @@
               <img src="img/sf-3.webp" width="520" height="1040" loading="lazy" alt="Four photos in an airmail frame with both people's local times and a heart sticker">
               <img src="img/sf-4.webp" width="520" height="1040" loading="lazy" alt="The Same Frame home page with a button to open a booth">
             </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-panel" role="tabpanel" id="p-ewb" aria-labelledby="t-ewb" hidden>
+        <div class="case-copy">
+          <p class="kind">School project for Barangay Cuta</p>
+          <h3>EWasBaha</h3>
+          <h4>Which way out stays dry?</h4>
+          <p>A flood early-warning app for Android. Residents see a live flood map, get weather alerts, report floods with a photo and find the safest walk to an evacuation center.</p>
+          <p>Try it: move the starting point and compare the shortest path with the safest one.</p>
+          <ul class="tags"><li>C#</li><li>.NET MAUI</li><li>Firebase</li><li>Google Maps</li><li>SQLite</li></ul>
+          <button class="btn btn-line" type="button" data-dialog="d-ewb">Read the case study</button>
+        </div>
+        <div class="stage stage-green">
+          <div class="seg" role="tablist" aria-label="EWasBaha views">
+            <button role="tab" id="s-ewb1" aria-controls="v-ewb1" aria-selected="true">Route demo</button>
+            <button role="tab" id="s-ewb2" aria-controls="v-ewb2" aria-selected="false" tabindex="-1">System flow</button>
+            <button role="tab" id="s-ewb3" aria-controls="v-ewb3" aria-selected="false" tabindex="-1">Features</button>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-ewb1" aria-labelledby="s-ewb1">
+            <div class="card mapcard">
+              <div class="mapcard-top">
+                <div class="toggle" role="group" aria-label="Path type">
+                  <button type="button" data-mode="safe" aria-pressed="true">Safest</button>
+                  <button type="button" data-mode="short" aria-pressed="false">Shortest</button>
+                </div>
+                <button class="link" type="button" id="map-move">Move start</button>
+              </div>
+              <svg id="zone-map" viewBox="-6 -6 352 330" role="img" aria-label="Sample flood zone map with a walking route to an evacuation center">
+                <polygon data-outline points="118,7 210,19 280,74 335,82 315,152 254,182 291,270 228,295 158,313 77,299 24,258 8,207 12,123 48,33"/>
+                <polygon class="z-safe" data-cost="0.9" points="23,73 64,49 97,75 90,116 23,123"/>
+                <polygon class="z-safe" data-cost="0.9" points="16,166 57,149 96,175 89,234 20,240 10,195"/>
+                <polygon class="z-mild" data-cost="5" points="89,32 123,10 178,23 165,60 96,73"/>
+                <polygon class="z-mild" data-cost="5" points="100,117 163,83 202,116 186,169 114,177 97,147"/>
+                <polygon class="z-danger" data-cost="14" points="224,149 260,132 284,157 270,181 225,193 212,173"/>
+                <polygon class="z-danger" data-cost="14" points="202,250 252,233 284,258 260,291 179,283"/>
+                <polyline id="zone-path-bg"/><polyline id="zone-path"/>
+                <g class="evac" data-evac="72,90"><rect x="64" y="82" width="16" height="16" rx="4"/><path d="M72 86v8M68 90h8"/></g>
+                <g class="evac" data-evac="40,190"><rect x="32" y="182" width="16" height="16" rx="4"/><path d="M40 186v8M36 190h8"/></g>
+                <g class="evac" data-evac="62,212"><rect x="54" y="204" width="16" height="16" rx="4"/><path d="M62 208v8M58 212h8"/></g>
+                <circle id="zone-start" r="7"/>
+              </svg>
+              <ul class="legend"><li class="l-safe">Safe</li><li class="l-mild">Mild</li><li class="l-danger">Danger</li><li class="l-evac">Evacuation center</li></ul>
+              <p class="readout" id="zone-readout" aria-live="polite"></p>
+            </div>
+            <p class="note">Interactive demo with sample zones</p>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-ewb2" aria-labelledby="s-ewb2" hidden>
+            <div class="flow">
+              <div class="card node"><h5>Open-Meteo</h5><p>Weather and rain data.</p></div>
+              <p class="wire down">weather</p>
+              <div class="card node"><h5>Resident app</h5><p>Flood map, safe routes and photo reports. SQLite keeps reports on the phone when it is offline.</p></div>
+              <p class="wire down up">reports and alerts, both ways</p>
+              <div class="card node node-hub"><h5>Firebase</h5><p>Sign-in, plus Firestore for shared reports and alerts, with rules for each role.</p></div>
+              <p class="wire up">alerts for every resident</p>
+              <div class="card node"><h5>Barangay staff</h5><p>Admin panel with a staff-only sign-in.</p></div>
+            </div>
+          </div>
+
+          <div class="view" role="tabpanel" id="v-ewb3" aria-labelledby="s-ewb3" hidden>
+            <img class="shot-wide" src="img/ewb-1.webp" width="690" height="518" loading="lazy" alt="EWasBaha cover showing the Barangay Cuta flood map with safe, mild and danger zones">
+            <img class="shot-wide" src="img/ewb-2.webp" width="690" height="518" loading="lazy" alt="Six EWasBaha features: flood situation, safe routes, report flood, safety tips, hotlines and notifications">
           </div>
         </div>
       </article>
@@ -442,47 +481,68 @@
   <section class="wrap section" id="games">
     <header class="head">
       <h2>Games I made<i class="stop"></i></h2>
-      <p>Three story games made with Godot and published on itch.io.</p>
+      <p>Three story games made with Godot and published on itch.io. Each one has a small part you can play right here.</p>
     </header>
 
-    <div class="games">
-      <article class="game">
-        <div class="game-art">
-          <img src="img/lbw-1.webp" width="1120" height="630" loading="lazy" alt="Look Both Ways, drawn in crayon: a dog and a goose in a safety vest help ducklings over a road crossing">
-          <img src="img/lbw-2.webp" width="560" height="315" loading="lazy" alt="The dog flying a hedgehog like a kite between grumpy clouds">
-          <img src="img/lbw-3.webp" width="560" height="315" loading="lazy" alt="A staring contest with a wide-eyed deer">
+    <div class="plays">
+      <article class="play play-lbw" id="g-lbw">
+        <div class="play-screen">
+          <canvas width="1120" height="630" role="img" aria-label="Mini game: Soup the dog woofs six ducklings over a road while wheels of cheese roll past"></canvas>
+          <div class="play-bar">
+            <p class="play-say" role="status">Get six ducklings past the rolling cheese.</p>
+            <button class="play-btn" type="button"><svg><use href="#i-play"/></svg><span>Play</span></button>
+          </div>
         </div>
-        <p class="kind">Windows and Android</p>
-        <h3>Look Both Ways</h3>
-        <p>Soup is a very good dog trying to get home. A short story game drawn in crayon, with seven silly minigames. It looks like it's for children, but it gets dark near the end.</p>
-        <a class="btn btn-line" href="https://sencal.itch.io/look-both-ways" target="_blank" rel="noopener">Get Look Both Ways <svg><use href="#i-out"/></svg></a>
+        <div class="play-copy">
+          <p class="kind">Windows and Android</p>
+          <h3>Look Both Ways</h3>
+          <p>Soup is a very good dog trying to get home. A short story game drawn in crayon, with seven silly minigames. It looks like it's for children, but it gets dark near the end.</p>
+          <div class="play-pics">
+            <img src="img/lbw-2.webp" width="560" height="316" loading="lazy" alt="The dog flying a hedgehog like a kite between grumpy clouds">
+            <img src="img/lbw-3.webp" width="560" height="316" loading="lazy" alt="A staring contest with a wide-eyed deer">
+          </div>
+          <a class="btn" href="https://sencal.itch.io/look-both-ways" target="_blank" rel="noopener">Get Look Both Ways <svg><use href="#i-out"/></svg></a>
+        </div>
       </article>
 
-      <article class="game">
-        <div class="game-art">
-          <img src="img/hob-1.webp" width="1120" height="630" loading="lazy" alt="Goodnight, Hob: a small lamplighter outside a glowing bakery, with the baker saying the bread is fresh yesterday">
-          <img src="img/hob-2.webp" width="560" height="315" loading="lazy" alt="A fight screen with a huge horned toll keeper holding a cup of tea">
-          <img src="img/hob-3.webp" width="560" height="315" loading="lazy" alt="Three singing candles sending music notes at the player's flame">
+      <article class="play play-hob" id="g-hob">
+        <div class="play-screen">
+          <canvas width="960" height="540" role="img" aria-label="Mini game: three singing candles send music notes at your small flame"></canvas>
+          <div class="play-bar">
+            <p class="play-say" role="status">Three candles, one song. Stay lit until it ends.</p>
+            <button class="play-btn" type="button"><svg><use href="#i-play"/></svg><span>Play</span></button>
+          </div>
         </div>
-        <p class="kind">Windows and Android</p>
-        <h3>Goodnight, Hob</h3>
-        <p>You are the smallest lamplighter in a town where morning never came. Light the lamps, meet the neighbours, and fight what gets in your way or talk it round. About an hour long.</p>
-        <a class="btn btn-line" href="https://sencal.itch.io/goodnight-hob" target="_blank" rel="noopener">Get Goodnight, Hob <svg><use href="#i-out"/></svg></a>
+        <div class="play-copy">
+          <p class="kind">Windows and Android</p>
+          <h3>Goodnight, Hob</h3>
+          <p>You are the smallest lamplighter in a town where morning never came. Light the lamps, meet the neighbours, and fight what gets in your way or talk it round. About an hour long.</p>
+          <div class="play-pics">
+            <img src="img/hob-1.webp" width="1120" height="630" loading="lazy" alt="A small lamplighter outside a glowing bakery, with the baker saying the bread is fresh yesterday">
+            <img src="img/hob-2.webp" width="560" height="316" loading="lazy" alt="A fight screen with a huge horned toll keeper holding a cup of tea">
+          </div>
+          <a class="btn" href="https://sencal.itch.io/goodnight-hob" target="_blank" rel="noopener">Get Goodnight, Hob <svg><use href="#i-out"/></svg></a>
+        </div>
       </article>
 
-      <article class="game game-wide">
-        <div class="game-art">
-          <img src="img/llo-2.webp" width="1152" height="648" loading="lazy" alt="Leave the Light On by day: a cream-coloured street and a photo of a neighbour asleep on his bench">
-          <img src="img/llo-3.webp" width="1152" height="648" loading="lazy" alt="The same street at night, drawn in red, with a giant hand reaching across it">
+      <article class="play play-llo" id="g-llo">
+        <div class="play-screen">
+          <canvas width="384" height="216" role="img" aria-label="Mini game: a boy walks home with a lamp. In the light the street is cosy, in the dark it is red and broken and a giant hand follows him"></canvas>
+          <div class="play-bar">
+            <p class="play-say" role="status">Walk home. Your lamp decides which street you see.</p>
+            <button class="play-btn" type="button"><svg><use href="#i-play"/></svg><span>Play</span></button>
+          </div>
         </div>
-        <div>
+        <div class="play-copy">
           <p class="kind">Windows and Android</p>
           <h3>Leave the Light On</h3>
-        </div>
-        <div>
           <p>A story horror game drawn in black, cream and one red. You carry a lamp, and it decides what you can see. About two hours long, with two endings.</p>
+          <div class="play-pics">
+            <img src="img/llo-2.webp" width="1152" height="648" loading="lazy" alt="The street by day in cream, with a photo of a neighbour asleep on his bench">
+            <img src="img/llo-3.webp" width="1152" height="648" loading="lazy" alt="The same street at night, drawn in red, with a giant hand reaching across it">
+          </div>
+          <a class="btn" href="https://sencal.itch.io/leave-the-light-on" target="_blank" rel="noopener">See Leave the Light On <svg><use href="#i-out"/></svg></a>
         </div>
-        <a class="btn btn-line" href="https://sencal.itch.io/leave-the-light-on" target="_blank" rel="noopener">See Leave the Light On <svg><use href="#i-out"/></svg></a>
       </article>
     </div>
   </section>
@@ -490,9 +550,9 @@
   <section class="wrap section" id="skills">
     <header class="head"><h2>What I can build for you<i class="stop"></i></h2></header>
     <div class="skills">
-      <div><h3>Mobile apps</h3><p>React Native, Expo, C#, .NET MAUI, Xamarin, Android</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
-      <div><h3>Websites</h3><p>React, TypeScript, JavaScript, HTML5, CSS, responsive layouts</p><p class="seen"><a href="#work" data-open="t-cc">Cloud Counter</a><a href="#work" data-open="t-gs">Good Side</a><a href="#work" data-open="t-sf">Same Frame</a></p></div>
+      <div><h3>Websites</h3><p>React, TypeScript, JavaScript, HTML5, CSS, responsive layouts</p><p class="seen"><a href="#work" data-open="t-cc">Cloud Counter</a><a href="#work" data-open="t-gs">Good Side</a><a href="#work" data-open="t-sf">Same Frame</a><a href="#work" data-open="t-mal">Malapot</a></p></div>
       <div><h3>Backend and data</h3><p>Node.js, Firebase, Firestore, SQLite, Cloudflare Workers, API integration</p><p class="seen"><a href="#work" data-open="t-cc">Cloud Counter</a><a href="#work" data-open="t-gs">Good Side</a><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
+      <div><h3>Mobile apps</h3><p>React Native, Expo, C#, .NET MAUI, Xamarin, Android</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
       <div><h3>Maps and location</h3><p>Google Maps, GPS, zone maps, route finding</p><p class="seen"><a href="#work" data-open="t-ewb">EWasBaha</a><a href="#work" data-open="t-bsc">Batangas Safety Companion</a></p></div>
       <div><h3>Games</h3><p>Godot Engine, GDScript, 2D games for Windows and Android</p><p class="seen"><a href="#games">Look Both Ways</a><a href="#games">Goodnight, Hob</a><a href="#games">Leave the Light On</a></p></div>
     </div>
@@ -526,9 +586,9 @@
   <section class="wrap section" id="process">
     <header class="head"><h2>How I work<i class="stop"></i></h2></header>
     <ol class="steps">
-      <li><h3>I listen</h3><p>Message me with your idea. I reply with a plan and a timeline.</p></li>
-      <li><h3>I keep you updated</h3><p>You hear from me along the way, so you always know where the project stands.</p></li>
-      <li><h3>I deliver on time</h3><p>You get something clean, fast and easy to use that works for your business.</p></li>
+      <li><h3>You get a plan first</h3><p>Tell me your idea. Before I start, you get a short written plan with what's included, the price and the finish date.</p></li>
+      <li><h3>You see it as it grows</h3><p>I send an update at least every two days, with screenshots or a link you can try yourself.</p></li>
+      <li><h3>You own all of it</h3><p>You get the full source code and simple instructions. If something I built breaks in the first week, I fix it for free.</p></li>
     </ol>
   </section>
 
@@ -550,6 +610,25 @@
     <a href="#top">Back to top</a>
   </div>
 </footer>
+
+<dialog id="d-mal" class="sheet" aria-labelledby="d-mal-h">
+  <button class="icon-btn sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <h2 id="d-mal-h">Malapot</h2>
+  <p class="lede">A one-page website for a small restaurant that sells lomi, the thick noodle soup Batangas is known for.</p>
+  <h3>The problem</h3>
+  <p>People look up a small restaurant to find out three things: is it open, what does it cost and where is it. On many small restaurants' pages the menu is a blurry photo and the hours are out of date.</p>
+  <h3>What I built</h3>
+  <ul>
+    <li>An open or closed sign that follows the shop's own hours, wherever the visitor is.</li>
+    <li>A menu in real text, so it's easy to read on a phone and search engines can find it.</li>
+    <li>A bowl that changes as you add toppings, with the price next to it.</li>
+    <li>A party order form that works out the cheapest mix of trays for the number of guests.</li>
+  </ul>
+  <h3>Being honest about the demo</h3>
+  <p>Malapot is a made-up restaurant, and the order form doesn't send anything. On a real site it would go to the owner's email or chat.</p>
+  <h3>Built with</h3>
+  <p>Plain HTML, CSS and JavaScript, with the food drawn in SVG. There are no photos to load, so it opens fast on mobile data.</p>
+</dialog>
 
 <dialog id="d-ewb" class="sheet" aria-labelledby="d-ewb-h">
   <button class="icon-btn sheet-x" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
@@ -662,6 +741,16 @@
   <div class="video-box" id="video-box"></div>
 </dialog>
 
-<script src="js/main.js?v=4"></script>
+<div class="buddy" id="buddy" aria-hidden="true">
+  <span class="buddy-say"></span>
+  <svg viewBox="0 0 10 14" shape-rendering="crispEdges">
+    <path d="M3 0h4v1h1v2H7V2H3v2H2V1h1z" fill="#0A0A0A"/><path d="M3 2h4v3H3z" fill="#F2C49B"/><path d="M6 3h1v1H6z" fill="#0A0A0A"/>
+    <path class="shirt" d="M2 5h6v5H2z"/><path d="M1 6h1v3H1zM8 6h1v3H8z" fill="#F2C49B"/>
+    <path class="leg-a" d="M3 10h2v3H3zM3 13h3v1H3z"/><path class="leg-b" d="M5 10h2v3H5zM5 13h3v1H5z"/>
+  </svg>
+</div>
+
+<script src="js/main.js?v=6"></script>
+<script src="js/games.js?v=1" defer></script>
 </body>
 </html>

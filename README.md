@@ -4,8 +4,10 @@ Personal portfolio site. Plain HTML, CSS and JavaScript with no build step.
 
 - `index.html`: page content
 - `css/style.css`: styles, with light and dark themes
-- `js/main.js`: tabs, dialogs, the project demos and the pixel art scenes
-- `img/`: app and game screenshots
+- `js/main.js`: tabs, project colors, dialogs, the project demos and the pixel art scenes
+- `js/games.js`: three small playable scenes from my games
+- `img/`: app and game screenshots, with the art for the playable scenes in `img/games/`
+- `malapot/`: a sample website for a made-up restaurant
 
 Run it locally:
 
