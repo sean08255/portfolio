@@ -11,13 +11,25 @@
   const paintTheme = () => {
     const dark = root.dataset.theme === 'dark';
     themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    $('meta[name="theme-color"]').content = dark ? '#0E1714' : '#F5F6F1';
+    $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
   };
-  themeBtn.addEventListener('click', () => {
+  // New colors open as a circle from whatever was pressed. Browsers without view transitions just switch.
+  const reveal = (from, change) => {
+    if (!document.startViewTransition || still.matches) { change(); return Promise.resolve(); }
+    const r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const move = document.startViewTransition(change);
+    move.ready.then(() => root.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: 'cubic-bezier(.35, .1, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+    )).catch(() => {});
+    return move.finished.catch(() => {});
+  };
+  themeBtn.addEventListener('click', () => reveal(themeBtn, () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* private mode */ }
     paintTheme();
-  });
+  }));
   paintTheme();
 
   const nav = $('#nav'), links = $('#nav-links'), menu = $('#menu');
@@ -35,15 +47,33 @@
 
   const navLinks = $$('a', links);
   const sections = navLinks.map(a => $(a.getAttribute('href')));
+  const contact = $('#contact');
+  let project = '', here = '', jumping = 0, settled = false;
+  // Keeps the address in step with the section on screen, so a copied link opens the same place.
+  const setLink = () => {
+    if (!settled || jumping) return;
+    const hash = here === 'work' && project ? '#' + project : here && '#' + here;
+    if (hash !== location.hash) history.replaceState(history.state, '', hash || location.pathname + location.search);
+  };
   const onScroll = () => {
     nav.classList.toggle('stuck', scrollY > 8);
     const line = innerHeight * 0.35;
     let on = -1;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) on = i; });
-    if ($('#contact').getBoundingClientRect().top <= line) on = -1;
-    navLinks.forEach((a, i) => a.classList.toggle('on', i === on));
+    const end = contact.getBoundingClientRect().top <= line || scrollY + innerHeight >= root.scrollHeight - 4;
+    navLinks.forEach((a, i) => a.classList.toggle('on', i === on && !end));
+    here = end ? 'contact' : on < 0 ? '' : sections[on].id;
+    setLink();
   };
+  const landed = () => { clearTimeout(jumping); jumping = 0; onScroll(); };
   addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('scrollend', () => { if (jumping) landed(); });
+  document.addEventListener('click', e => {
+    // A menu click glides past other sections. The link should wait for the one that was asked for.
+    if (!e.target.closest('a[href^="#"]')) return;
+    clearTimeout(jumping);
+    jumping = setTimeout(landed, 1400);
+  });
   onScroll();
 
   const clock = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Manila' });
@@ -73,24 +103,102 @@
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
-    // On a phone the project tabs scroll sideways, so bring the chosen one into view.
-    const list = tab.closest('[role="tablist"]');
-    list.scrollLeft = tab.offsetLeft - list.offsetLeft - 60;
+  };
+  // Picking a project also dresses the whole site in that project's colors.
+  const wear = tab => {
+    selectTab(tab);
+    project = tab.dataset.slug;
+    root.dataset.mood = tab.id.slice(2);
+    paintTheme();
+    dispatchEvent(new Event('mood'));
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.classList.remove('fresh');
+    void panel.offsetWidth;
+    panel.classList.add('fresh');
+  };
+  const pick = tab => {
+    if (!tab.dataset.slug) { selectTab(tab); return Promise.resolve(); }
+    const done = root.dataset.mood === tab.id.slice(2) ? Promise.resolve() : reveal(tab, () => wear(tab));
+    project = tab.dataset.slug;
+    setLink();
+    return done;
+  };
+  // Below 1020px the project cards take several rows, so a tap also moves down to the project itself.
+  const showPanel = tab => {
+    if (tab.closest('.case-tabs') && matchMedia('(max-width: 1020px)').matches) document.getElementById(tab.getAttribute('aria-controls')).scrollIntoView();
   };
   $$('[role="tablist"]').forEach(list => {
     const tabs = $$('[role="tab"]', list);
-    list.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) selectTab(t); });
+    list.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (!t) return; pick(t).then(() => showPanel(t)); });
     list.addEventListener('keydown', e => {
       const i = tabs.indexOf(document.activeElement);
       const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (i < 0 || to === undefined) return;
       e.preventDefault();
       const t = tabs[(to + tabs.length) % tabs.length];
-      selectTab(t);
+      pick(t);
       t.focus();
     });
   });
-  $$('[data-open]').forEach(a => a.addEventListener('click', () => selectTab(document.getElementById(a.dataset.open))));
+  $$('[data-open]').forEach(a => a.addEventListener('click', e => {
+    const tab = document.getElementById(a.dataset.open);
+    wear(tab);
+    if (matchMedia('(max-width: 1020px)').matches) { e.preventDefault(); showPanel(tab); }
+  }));
+
+  // A link such as /#malapot opens with that project picked.
+  const fromLink = () => {
+    const tab = $$('.case-tabs [data-slug]').find(t => '#' + t.dataset.slug === location.hash);
+    if (!tab) return;
+    wear(tab);
+    $('#work').scrollIntoView({ behavior: 'instant' });
+  };
+  addEventListener('hashchange', fromLink);
+  const ready = () => { fromLink(); requestAnimationFrame(() => requestAnimationFrame(() => { settled = true; onScroll(); })); };
+  if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+
+  /* ---------- Small signs of life ---------- */
+
+  // The square full stop drops onto each heading as it comes into view.
+  const heads = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { e.target.classList.add('plop'); heads.unobserve(e.target); } }), { threshold: .6 });
+  $$('.head').forEach(h => heads.observe(h));
+
+  // The walker from the hero map crosses the window as the page scrolls.
+  (() => {
+    const me = $('#buddy'), talk = $('.buddy-say', me), foot = $('.foot');
+    const lines = { work: 'Pick one. I change shirts too.', games: 'You can play these!', contact: "That's everything. Say hi?" };
+    let x = 0, stop = 0, quiet = 0;
+    const place = () => {
+      const all = root.scrollHeight - innerHeight, room = root.clientWidth - 30;
+      const to = Math.round(12 + (room - 24) * Math.min(1, all > 0 ? scrollY / all : 0));
+      if (Math.abs(to - x) > 1) {
+        me.classList.toggle('left', to < x);
+        me.classList.add('walk');
+        clearTimeout(stop);
+        stop = setTimeout(() => me.classList.remove('walk', 'step', 'left'), 160);
+      }
+      x = to;
+      me.classList.toggle('step', me.classList.contains('walk') && (x / 9 | 0) % 2 === 0);
+      me.classList.toggle('flip', x > room / 2);
+      // At the end he stands on the shore, clear of the footer links.
+      me.style.transform = `translate(${x}px, ${Math.min(0, Math.round(foot.getBoundingClientRect().top - innerHeight))}px)`;
+      if (lines[here] && settled) {
+        const line = lines[here];
+        lines[here] = '';
+        talk.textContent = line;
+        me.classList.add('talk');
+        clearTimeout(quiet);
+        quiet = setTimeout(() => me.classList.remove('talk'), 3600);
+      }
+    };
+    $('svg', me).addEventListener('click', () => { me.classList.remove('hop'); void me.offsetWidth; me.classList.add('hop'); });
+    addEventListener('scroll', place, { passive: true });
+    addEventListener('resize', place);
+    place();
+  })();
+
+  const phone = $('.phone-live');
+  new ResizeObserver(() => { if (phone.clientWidth) phone.style.setProperty('--fit', phone.clientWidth / 375); }).observe(phone);
 
   /* ---------- Dialogs ---------- */
 
@@ -717,6 +825,16 @@
 
   (() => {
     const cv = $('#scene'), g = cv.getContext('2d'), W = 360, H = 92, SEA = 58;
+    // Default sunset. For a project's colors, every tone is mixed from its sky and night.
+    const SUNSET = { night: '#12241E', halo: '#FFDF80', sun: '#FFF3C9', far: '#F2A91C', near: '#D9860F', isle: '#6B4A12', isle2: '#8A5F14', cone: '#5C400F', cone2: '#46320E', sea: '#F7B21E', wave: '#DE930F', smoke: '#FFDC78' };
+    let c = SUNSET;
+    const blend = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+    const dress = () => {
+      if (!root.dataset.mood) { c = SUNSET; return; }
+      const css = getComputedStyle(root), sky = css.getPropertyValue('--sky').trim(), night = css.getPropertyValue('--night').trim();
+      const sun = '#FFF3C9', to = k => blend(sky, night, k);
+      c = { night, sun, halo: blend(sky, sun, .55), far: to(.12), near: to(.26), isle: to(.68), isle2: to(.55), cone: to(.74), cone2: to(.84), sea: to(.07), wave: to(.24), smoke: blend(sky, sun, .4) };
+    };
     const box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
     const ridge = (base, amp, seed, c) => {
       for (let x = 0; x < W; x += 2) {
@@ -725,10 +843,10 @@
       }
     };
     const palm = (x, y, h) => {
-      for (let i = 0; i < h; i++) box(x + Math.round(Math.sin(i / h * 1.5) * 3), y - i, 2, 1, '#12241E');
+      for (let i = 0; i < h; i++) box(x + Math.round(Math.sin(i / h * 1.5) * 3), y - i, 2, 1, c.night);
       const tx = x + 3, ty = y - h;
       [[-8, 3], [-7, 0], [-5, -3], [5, -3], [7, 0], [8, 3]].forEach(([dx, dy]) => {
-        for (let k = 0; k <= 8; k++) box(tx + dx * k / 8, ty + dy * k / 8 - Math.sin(k / 8 * Math.PI) * 2, 2, 1, '#12241E');
+        for (let k = 0; k <= 8; k++) box(tx + dx * k / 8, ty + dy * k / 8 - Math.sin(k / 8 * Math.PI) * 2, 2, 1, c.night);
       });
     };
     const back = document.createElement('canvas');
@@ -736,43 +854,50 @@
 
     function paintBack() {
       const disc = (cx, cy, r, c) => { for (let y = -r; y <= r; y++) { const w = Math.round(Math.sqrt(r * r - y * y)); box(cx - w, cy + y, w * 2, 1, c); } };
-      disc(236, SEA - 17, 24, '#FFDF80');
-      disc(236, SEA - 17, 19, '#FFF3C9');
-      ridge(13, 8, 1.3, '#F2A91C');
-      ridge(8, 6, 4.1, '#D9860F');
+      disc(236, SEA - 17, 24, c.halo);
+      disc(236, SEA - 17, 19, c.sun);
+      ridge(13, 8, 1.3, c.far);
+      ridge(8, 6, 4.1, c.near);
       // Volcano Island: a wide low rim with the lake crater, and the small cone beside it
       const rim = [[118, 0], [128, 5], [138, 9], [147, 15], [153, 20], [159, 21], [164, 18], [172, 17], [180, 18], [186, 21], [193, 18], [202, 12], [214, 7], [228, 3], [238, 0]];
       for (let x = 118; x < 238; x++) {
         const k = rim.findIndex(p => p[0] > x), [x0, y0] = rim[k - 1], [x1, y1] = rim[k];
         const h = Math.round(y0 + (y1 - y0) * (x - x0) / (x1 - x0));
-        box(x, SEA - h, 1, h, '#6B4A12');
-        if (x > 172) box(x, SEA - h, 1, Math.max(0, h - 4), '#8A5F14');
+        box(x, SEA - h, 1, h, c.isle);
+        if (x > 172) box(x, SEA - h, 1, Math.max(0, h - 4), c.isle2);
       }
       for (let x = 96; x < 132; x++) {
         const d = Math.abs(x - 114), h = Math.round(Math.min(18 - d, 14 - Math.max(0, 3 - d) * .7));
-        if (h > 0) box(x, SEA - h, 1, h, x > 114 ? '#5C400F' : '#46320E');
+        if (h > 0) box(x, SEA - h, 1, h, x > 114 ? c.cone : c.cone2);
       }
-      box(0, SEA, W, H - SEA, '#F7B21E');
-      for (let y = SEA + 1; y < H; y += 3) for (let x = (y * 17) % 23; x < W; x += 19 + (y * x) % 21) box(x, y, 5 + (x + y) % 7, 1, '#DE930F');
+      box(0, SEA, W, H - SEA, c.sea);
+      for (let y = SEA + 1; y < H; y += 3) for (let x = (y * 17) % 23; x < W; x += 19 + (y * x) % 21) box(x, y, 5 + (x + y) % 7, 1, c.wave);
       const hill = (from, to, peak, dir) => {
         for (let x = from; x < to; x++) {
           const k = dir > 0 ? (to - x) / (to - from) : (x - from) / (to - from);
           const h = Math.round(6 + peak * k * k + Math.sin(x / 9) * 1.200);
-          box(x, H - h, 1, h, '#12241E');
+          box(x, H - h, 1, h, c.night);
         }
       };
       hill(0, 122, 24, 1);
       hill(250, W, 26, -1);
-      box(0, H - 6, W, 6, '#12241E');
+      box(0, H - 6, W, 6, c.night);
       palm(20, 68, 22); palm(44, 72, 16); palm(338, 68, 24); palm(318, 73, 15);
       // Bahay kubo
-      box(62, 71, 2, 10, '#12241E'); box(78, 71, 2, 10, '#12241E');
-      box(60, 63, 22, 9, '#12241E'); box(64, 65, 4, 4, '#FFC629'); box(73, 65, 4, 4, '#FFC629');
-      for (let i = 0; i < 8; i++) box(56 + i * 2, 62 - i, 30 - i * 4 > 2 ? 30 - i * 4 : 2, 1, '#12241E');
+      box(62, 71, 2, 10, c.night); box(78, 71, 2, 10, c.night);
+      box(60, 63, 22, 9, c.night); box(64, 65, 4, 4, '#FFC629'); box(73, 65, 4, 4, '#FFC629');
+      for (let i = 0; i < 8; i++) box(56 + i * 2, 62 - i, 30 - i * 4 > 2 ? 30 - i * 4 : 2, 1, c.night);
     }
-    paintBack();
-    g.drawImage(cv, 0, 0);
-    back.getContext('2d').drawImage(cv, 0, 0);
+    const setScene = () => {
+      dress();
+      g.clearRect(0, 0, W, H);
+      paintBack();
+      const b = back.getContext('2d');
+      b.clearRect(0, 0, W, H);
+      b.drawImage(cv, 0, 0);
+    };
+    setScene();
+    addEventListener('mood', setScene);
 
     whileVisible(cv, t => {
       g.clearRect(0, 0, W, H);
@@ -780,17 +905,17 @@
       const s = (t / 380) | 0;
       for (let y = SEA + 1; y < SEA + 22; y += 2) {
         const w = 26 - (y - SEA) * .8;
-        box(236 - w / 2 + ((y + s) % 3) * 2, y, Math.round(w - ((y * 3 + s) % 5) * 2), 1, '#FFF3C9');
+        box(236 - w / 2 + ((y + s) % 3) * 2, y, Math.round(w - ((y * 3 + s) % 5) * 2), 1, c.sun);
       }
       for (let i = 0; i < 5; i++) {
         const r = ((t / 160 + i * 7) % 35);
-        box(172 + Math.sin(r / 5 + i) * 2 + r / 6, SEA - 19 - r * .8, 2, 1, r < 24 ? '#FFF3C9' : '#FFDC78');
+        box(172 + Math.sin(r / 5 + i) * 2 + r / 6, SEA - 19 - r * .8, 2, 1, r < 24 ? c.sun : c.smoke);
       }
       // Bangka: hull, outriggers, sail
       const bx = 130 + (still.matches ? 40 : (t / 260) % 130), by = 73 + ((t / 600) | 0) % 2;
-      box(bx - 11, by, 23, 1, '#12241E'); box(bx - 9, by + 1, 19, 1, '#12241E'); box(bx - 13, by - 1, 3, 1, '#12241E'); box(bx + 11, by - 1, 3, 1, '#12241E');
-      box(bx - 9, by + 3, 19, 1, '#12241E'); box(bx - 5, by + 2, 1, 1, '#12241E'); box(bx + 6, by + 2, 1, 1, '#12241E');
-      box(bx, by - 14, 1, 14, '#12241E');
+      box(bx - 11, by, 23, 1, c.night); box(bx - 9, by + 1, 19, 1, c.night); box(bx - 13, by - 1, 3, 1, c.night); box(bx + 11, by - 1, 3, 1, c.night);
+      box(bx - 9, by + 3, 19, 1, c.night); box(bx - 5, by + 2, 1, 1, c.night); box(bx + 6, by + 2, 1, 1, c.night);
+      box(bx, by - 14, 1, 14, c.night);
       for (let i = 0; i < 11; i++) box(bx + 1, by - 13 + i, 1 + Math.round(i * .8), 1, i % 4 === 3 ? '#C9543C' : '#F5F6F1');
     });
   })();
