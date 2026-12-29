@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malapot | Batangas lomi in Lipa City</title>
+<meta name="description" content="Thick Batangas lomi, cooked to order. See the menu, today's hours and party trays. A sample website by Sean Calvin.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1546A8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231546A8'/%3E%3Cpath d='M4 14h24a12 12 0 0 1-24 0Z' fill='%23fff'/%3E%3Cpath d='M7 13c2-4 4 0 6-3s4 3 6 0 4 0 6 3' fill='none' stroke='%23FFBE2E' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cobalt: #1546A8;
+  --cobalt-deep: #0E3480;
+  --ink: #0C1E45;
+  --ink-2: #47587E;
+  --frost: #E6EEFA;
+  --line: #C3D1EA;
+  --white: #fff;
+  --yolk: #FFBE2E;
+  --chili: #C9281B;
+  --fat: "Bagel Fat One", "Arial Rounded MT Bold", sans-serif;
+  --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.55 var(--sans); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+svg { display: block; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--yolk); outline-offset: 3px; }
+.on-light :focus-visible { outline-color: var(--cobalt); }
+[hidden] { display: none !important; }
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+h1, h2 { font-family: var(--fat); font-weight: 400; line-height: .98; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 5vw, 3.6rem); }
+.skip { position: absolute; left: 16px; top: -90px; background: var(--yolk); color: var(--ink); padding: 12px 18px; border-radius: 10px; z-index: 9; }
+.skip:focus { top: 12px; }
+
+/* Top bar */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--cobalt); color: var(--white); }
+.bar-in { display: flex; align-items: center; gap: 14px 30px; min-height: 70px; }
+.name { font: 400 1.75rem/1 var(--fat); text-decoration: none; margin-right: auto; }
+.bar nav { display: flex; gap: 26px; }
+.bar nav a { padding: 12px 0; text-decoration: none; font-weight: 600; }
+.bar nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--yolk); }
+.sign { display: flex; align-items: center; gap: 9px; font-weight: 600; white-space: nowrap; }
+.sign::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #5BE08D; }
+.sign.shut::before { background: none; box-shadow: inset 0 0 0 3px #FFB4AA; }
+
+/* Hero: the bowl is the page's one big picture */
+.hero { background: var(--cobalt); color: var(--white); overflow: hidden; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 20px 56px; align-items: center; padding-block: 34px 72px; }
+h1 { font-size: clamp(3rem, 6.5vw, 5.4rem); }
+.hero-copy > p { font-size: 1.22rem; line-height: 1.5; margin-top: 22px; max-width: 27em; color: #DCE7FB; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 27px; border: 0; font-weight: 700; text-decoration: none; background: var(--yolk); color: var(--ink); transition: background-color .15s; }
+.btn:hover { background: #FFD063; }
+.btn-ghost { background: none; color: var(--white); box-shadow: inset 0 0 0 2px #7FA1E4; }
+.btn-ghost:hover { background: var(--cobalt-deep); }
+
+.bowl { width: 100%; max-width: 560px; margin-inline: auto; height: auto; }
+.bowl g[data-top] { display: none; }
+.bowl g[data-top].in { display: inline; }
+.steam path { fill: none; stroke: #fff; stroke-opacity: .3; stroke-width: 9; stroke-linecap: round; }
+.pick { max-width: 560px; margin: 8px auto 0; }
+.pick-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.pick-head b { font-size: 1.12rem; }
+.price { font-size: 1.7rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tops { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tops button { min-height: 46px; padding: 0 16px; border-radius: 23px; border: 2px solid #7FA1E4; background: none; font-weight: 600; }
+.tops button small { font-size: .9375rem; font-weight: 500; color: #C9D8F7; margin-left: 5px; }
+.tops button:hover { border-color: var(--white); }
+.tops [aria-pressed="true"] { background: var(--white); border-color: var(--white); color: var(--ink); }
+.tops [aria-pressed="true"] small { color: var(--ink-2); }
+
+/* Menu */
+.menu { padding-block: 92px; }
+.menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 72px; margin-top: 40px; }
+.menu h3 { font-size: 1.3rem; font-weight: 700; padding-bottom: 10px; border-bottom: 4px solid var(--cobalt); }
+.menu li { display: grid; grid-template-columns: 1fr auto; gap: 0 20px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.menu li b { font-size: 1.12rem; font-weight: 600; }
+.menu li span { font-size: 1.12rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.menu li p { grid-column: 1; color: var(--ink-2); line-height: 1.45; }
+
+/* How to eat it */
+.sauce { background: var(--yolk); }
+.sauce-in { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; align-items: center; padding-block: 60px; }
+.sauce svg { width: 100%; height: auto; }
+.sauce p { font-size: 1.22rem; line-height: 1.5; margin-top: 16px; max-width: 34em; }
+
+/* Party trays */
+.party { padding-block: 92px; background: var(--frost); }
+.party-in { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.party-copy > p { margin-top: 18px; font-size: 1.15rem; max-width: 28em; }
+.party dl { margin-top: 28px; }
+.party dl div { display: grid; grid-template-columns: 1fr auto; padding: 13px 0; border-top: 1px solid var(--line); }
+.party dt { font-weight: 600; }
+.party dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+form { background: var(--white); border-radius: 22px; padding: 30px; }
+form label { display: block; font-weight: 600; margin-bottom: 6px; }
+form .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+form .f { margin-bottom: 18px; }
+input { width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid #7E90B5; border-radius: 12px; background: var(--white); }
+input:focus { outline: 3px solid var(--cobalt); outline-offset: 1px; }
+input[aria-invalid="true"] { border-color: var(--chili); }
+.err { color: var(--chili); font-weight: 600; font-size: 1rem; margin-top: 6px; }
+.need { background: var(--frost); border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; min-height: 84px; }
+.need b { display: block; font-size: 1.3rem; line-height: 1.3; }
+form .btn { width: 100%; background: var(--cobalt); color: var(--white); }
+form .btn:hover { background: var(--cobalt-deep); }
+.done { margin-top: 16px; font-weight: 600; }
+
+/* Visit */
+.visit { padding-block: 92px; }
+.visit-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+.visit address { font-style: normal; font-size: 1.35rem; line-height: 1.45; margin-top: 20px; font-weight: 600; }
+.visit address + p { margin-top: 14px; max-width: 26em; color: var(--ink-2); }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; font-weight: 700; font-size: 1.3rem; padding-bottom: 10px; }
+th, td { padding: 11px 14px; text-align: left; font-weight: 500; border-top: 1px solid var(--line); }
+td { text-align: right; font-variant-numeric: tabular-nums; }
+.today th, .today td { background: var(--cobalt); color: var(--white); font-weight: 700; border-color: var(--cobalt); }
+.today th { border-radius: 10px 0 0 10px; } .today td { border-radius: 0 10px 10px 0; }
+
+footer { background: var(--ink); color: #DCE7FB; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; padding-block: 26px; }
+.foot a { display: inline-block; padding: 8px 0; margin: -8px 0; color: var(--white); font-weight: 600; text-underline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .hero-in { grid-template-columns: minmax(0, 1fr); padding-block: 26px 56px; }
+  .menu-grid, .party-in, .visit-in { grid-template-columns: minmax(0, 1fr); }
+  .party-in, .visit-in { gap: 40px; }
+  .sauce-in { grid-template-columns: 170px minmax(0, 1fr); gap: 32px; }
+  .menu, .party, .visit { padding-block: 68px; }
+}
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 36px); }
+  .bar-in { min-height: 62px; }
+  .bar nav { display: none; }
+  .name { font-size: 1.55rem; }
+  html { scroll-padding-top: 62px; }
+  .row .btn { flex: 1 1 40%; padding: 0 14px; }
+  .sauce-in { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 44px; }
+  .sauce svg { max-width: 190px; }
+  form { padding: 22px 18px; }
+  form .two { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bowl g[data-top].in > g { animation: plop .5s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  .bowl g[data-top].in > g:nth-child(2) { animation-delay: .05s; }
+  .bowl g[data-top].in > g:nth-child(3) { animation-delay: .1s; }
+  .bowl g[data-top].in > g:nth-child(4) { animation-delay: .15s; }
+  .bowl g[data-top].in > g:nth-child(5) { animation-delay: .2s; }
+  @keyframes plop { from { transform: translateY(-150px); opacity: 0; } }
+  .spoon { transform-origin: 392px 250px; }
+  .spoon.nudge { animation: nudge .6s ease-out; }
+  @keyframes nudge { 25% { transform: rotate(3.5deg); } 60% { transform: rotate(-2deg); } }
+  .steam path { animation: steam 5s ease-in-out infinite; }
+  .steam path:nth-child(2) { animation-delay: -1.7s; }
+  .steam path:nth-child(3) { animation-delay: -3.3s; }
+  @keyframes steam { 0% { transform: translateY(16px); stroke-opacity: 0; } 45% { stroke-opacity: .34; } 100% { transform: translateY(-20px); stroke-opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="name" href="#top">Malapot</a>
+    <nav aria-label="Main"><a href="#menu">Menu</a><a href="#party">Party trays</a><a href="#visit">Find us</a></nav>
+    <p class="sign" id="sign">Open daily from 9 AM</p>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1>Soup so thick, the spoon stands up.</h1>
+        <p>Batangas lomi: fat egg noodles in a hot, glossy broth, cooked when you order it. Open every day in Lipa City.</p>
+        <div class="row">
+          <a class="btn" href="#menu">See the menu</a>
+          <a class="btn btn-ghost" href="#visit">Find us</a>
+        </div>
+      </div>
+
+      <div>
+        <svg class="bowl" viewBox="0 0 600 520" role="img" aria-label="A white enamel bowl of thick noodle soup with a spoon standing straight up in it">
+          <defs>
+            <clipPath id="soup"><ellipse cx="300" cy="248" rx="224" ry="74"/></clipPath>
+            <clipPath id="body"><path d="M46 246c0 150 92 236 188 246h132c96-10 188-96 188-246Z"/></clipPath>
+            <g id="kik"><ellipse cy="5" rx="27" ry="14" fill="#7A3410"/><ellipse rx="27" ry="14" fill="#9C4A18"/><ellipse rx="21" ry="10" fill="#E3A063"/><path d="M-10-3h6M3 2h7M-3 5h5" stroke="#B66D34" stroke-width="2.6" stroke-linecap="round"/></g>
+            <g id="ball"><circle r="20" cy="-6" fill="#6B3417"/><circle r="17" cx="-2" cy="-9" fill="#87471F"/><path d="M-10-16q4-6 11-5" stroke="#C98350" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+            <g id="egg"><ellipse rx="22" ry="17" cy="-5" fill="#D9DEE9"/><ellipse rx="21" ry="15" cy="-8" fill="#fff"/><ellipse rx="10" ry="7" cx="-1" cy="-8" fill="#FFB01F"/></g>
+            <g id="chi"><path d="M-30 6c-6-16 6-20 12-17s6-13 18-10 8 10 18 7 16 12 10 21-52 12-58-1Z" fill="#B96A12"/><path d="M-27 1c-4-12 6-15 11-12s7-12 16-9 8 9 16 7 13 9 8 16-46 9-51-2Z" fill="#F2B04C"/><path d="M-14-2h.1M0-8h.1M9-1h.1M-4 2h.1" stroke="#B96A12" stroke-width="5" stroke-linecap="round"/></g>
+          </defs>
+
+          <ellipse cx="300" cy="494" rx="190" ry="20" fill="#0B2A6B"/>
+          <path d="M46 246c0 150 92 236 188 246h132c96-10 188-96 188-246Z" fill="#fff"/>
+          <g clip-path="url(#body)">
+            <path d="M420 246c10 130-40 210-130 250h290V246Z" fill="#D5E1F5"/>
+            <g fill="#1546A8"><circle cx="104" cy="352" r="3.5"/><circle cx="138" cy="404" r="5"/><circle cx="180" cy="368" r="3"/><circle cx="216" cy="432" r="4"/><circle cx="246" cy="382" r="5"/><circle cx="290" cy="452" r="3.5"/><circle cx="318" cy="396" r="4"/><circle cx="352" cy="436" r="5"/><circle cx="388" cy="378" r="3.5"/><circle cx="426" cy="418" r="4"/><circle cx="462" cy="362" r="5"/><circle cx="492" cy="330" r="3"/><circle cx="86" cy="318" r="3"/><circle cx="158" cy="446" r="3.5"/></g>
+          </g>
+          <ellipse cx="300" cy="246" rx="254" ry="94" fill="#0E3480"/>
+          <ellipse cx="300" cy="243" rx="242" ry="85" fill="#fff"/>
+          <ellipse cx="300" cy="248" rx="224" ry="74" fill="#A85514"/>
+          <g clip-path="url(#soup)">
+            <path d="M76 262c70 60 360 74 448 0v70H76Z" fill="#8E430C"/>
+            <g id="noodles" fill="none" stroke-linecap="round"></g>
+            <g fill="none" stroke="#FFE7B0" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M118 226q26-22 62-30M452 286q24-8 40-22"/></g>
+          </g>
+
+          <g class="spoon" id="spoon">
+            <path d="M381 20q11-15 22 0l5 32-9 196h-16l-9-196Z" fill="#B9C6DD"/>
+            <path d="M386 24q6-9 11 1l3 28-8 192h-5l-7-192Z" fill="#F3F7FE"/>
+            <ellipse cx="391" cy="250" rx="30" ry="9" fill="#8E430C"/>
+            <path d="M366 250q25 9 50 0" stroke="#FFC94F" stroke-width="13" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <g data-top="chi"><g><use href="#chi" x="196" y="214"/></g><g><use href="#chi" x="300" y="298"/></g><g><use href="#chi" x="470" y="236"/></g></g>
+          <g data-top="kik"><g><use href="#kik" x="150" y="252"/></g><g><use href="#kik" x="284" y="206"/></g><g><use href="#kik" x="390" y="294"/></g><g><use href="#kik" x="220" y="292"/></g></g>
+          <g data-top="ball"><g><use href="#ball" x="242" y="250"/></g><g><use href="#ball" x="330" y="232"/></g><g><use href="#ball" x="450" y="282"/></g></g>
+          <g data-top="egg"><g><use href="#egg" x="196" y="262"/></g><g><use href="#egg" x="344" y="276"/></g><g><use href="#egg" x="122" y="230"/></g></g>
+          <g data-top="gar"><g fill="#F6D48A" stroke="#A8661A" stroke-width="1.6"><path d="m172 236 9-3 2 7-8 3ZM262 226l9 2-2 7-9-2ZM306 258l8-4 4 6-8 5ZM420 226l9 1-1 7-9-1ZM366 252l8-4 4 6-8 4ZM250 278l9 1-1 7-9-2ZM426 262l8-3 3 7-8 3Z"/></g></g>
+
+          <g fill="none" stroke="#3FA447" stroke-width="4"><ellipse cx="214" cy="236" rx="8" ry="5"/><ellipse cx="316" cy="212" rx="8" ry="5"/><ellipse cx="270" cy="264" rx="8" ry="5"/><ellipse cx="414" cy="250" rx="7" ry="4.5"/><ellipse cx="170" cy="282" rx="8" ry="5"/><ellipse cx="366" cy="226" rx="7" ry="4.5"/></g>
+          <g class="steam"><path d="M196 150c-22-24 20-40 0-68s14-34 4-52"/><path d="M286 134c-22-24 20-40 0-68s14-34 4-48"/><path d="M476 152c-20-22 18-36 0-62s12-30 4-46"/></g>
+        </svg>
+
+        <div class="pick">
+          <div class="pick-head"><b>Build your bowl</b><p class="price" id="price" aria-live="polite">₱75</p></div>
+          <div class="tops" id="tops" role="group" aria-label="Toppings">
+            <button type="button" data-t="kik" data-p="20" aria-pressed="true">Kikiam <small>₱20</small></button>
+            <button type="button" data-t="ball" data-p="25" aria-pressed="false">Meatballs <small>₱25</small></button>
+            <button type="button" data-t="egg" data-p="20" aria-pressed="true">Quail eggs <small>₱20</small></button>
+            <button type="button" data-t="chi" data-p="25" aria-pressed="false">Chicharon <small>₱25</small></button>
+            <button type="button" data-t="gar" data-p="5" aria-pressed="false">Fried garlic <small>₱5</small></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu on-light" id="menu">
+    <div class="wrap">
+      <h2>The menu</h2>
+      <div class="menu-grid">
+        <div>
+          <h3>Lomi</h3>
+          <ul>
+            <li><b>Plain</b><span>₱75</span><p>Noodles, broth, egg and spring onion.</p></li>
+            <li><b>Special</b><span>₱115</span><p>With kikiam and quail eggs.</p></li>
+            <li><b>Loaded</b><span>₱170</span><p>Every topping in one bowl.</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Rice meals</h3>
+          <ul>
+            <li><b>Tapang Taal</b><span>₱125</span><p>Cured pork, garlic rice and a fried egg.</p></li>
+            <li><b>Adobo sa dilaw</b><span>₱130</span><p>Chicken in turmeric and vinegar.</p></li>
+            <li><b>Tawilis</b><span>₱140</span><p>Small lake fish, fried crisp.</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3>On the side</h3>
+          <ul>
+            <li><b>Lumpiang togue</b><span>₱40</span><p>Bean sprout spring rolls, three pieces.</p></li>
+            <li><b>Chicharon bulaklak</b><span>₱95</span><p>With spiced vinegar. Good for two.</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Drinks</h3>
+          <ul>
+            <li><b>Kapeng barako</b><span>₱35</span><p>Strong Batangas coffee, hot or iced.</p></li>
+            <li><b>Calamansi juice</b><span>₱40</span><p>Squeezed when you order.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sauce on-light">
+    <div class="wrap sauce-in">
+      <svg viewBox="0 0 300 220" role="img" aria-label="A small dish of soy sauce with calamansi, chili and chopped onion">
+        <ellipse cx="150" cy="150" rx="140" ry="56" fill="#D99A12"/>
+        <ellipse cx="150" cy="128" rx="138" ry="60" fill="#0E3480"/><ellipse cx="150" cy="124" rx="130" ry="54" fill="#fff"/>
+        <ellipse cx="150" cy="128" rx="104" ry="38" fill="#3A1608"/><path d="M72 120q24-20 62-24" stroke="#8A4A2A" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <g><ellipse cx="112" cy="132" rx="27" ry="19" fill="#4C9A2A"/><ellipse cx="112" cy="129" rx="23" ry="15" fill="#FFC23A"/><path d="M112 115v28M90 129h44M97 119l30 20M127 119l-30 20" stroke="#FFF0BF" stroke-width="2.6"/></g>
+        <g><circle cx="222" cy="78" r="25" fill="#3E8A22"/><circle cx="217" cy="73" r="20" fill="#5BAE38"/><path d="M208 64q4-5 10-5" stroke="#B9E79C" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+        <g fill="none" stroke-linecap="round"><path d="M152 142q22 12 48-6" stroke="#C9281B" stroke-width="12"/><path d="M200 136q6-4 7-12" stroke="#3E8A22" stroke-width="6"/><path d="M160 140q16 5 30-2" stroke="#FF8A78" stroke-width="3"/></g>
+        <g fill="#F0E3F4" stroke="#A66BB5" stroke-width="2"><path d="m148 106 11-3 3 8-11 3ZM172 112l11 2-2 8-11-2ZM138 150l11-1 1 8-11 1Z"/></g>
+      </svg>
+      <div>
+        <h2>First time? Make the dip.</h2>
+        <p>There's soy sauce, calamansi, chili and raw onion on every table. Mix them in the small dish, then stir a spoonful into the bowl as you go. Eat it hot, because the broth gets thinner as it cools.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="party on-light" id="party">
+    <div class="wrap party-in">
+      <div class="party-copy">
+        <h2>Feeding a crowd?</h2>
+        <p>We pack the noodles and broth separately, so it's still thick when you serve it. Order one day ahead.</p>
+        <dl>
+          <div><dt>Small tray, for 8</dt><dd>₱650</dd></div>
+          <div><dt>Big tray, for 15</dt><dd>₱1,150</dd></div>
+        </dl>
+      </div>
+      <form id="form" novalidate>
+        <div class="two">
+          <div class="f"><label for="who">Your name</label><input id="who" name="who" autocomplete="off"><p class="err" id="who-e" hidden>Add a name for the order.</p></div>
+          <div class="f"><label for="day">Pick-up day</label><input id="day" name="day" type="date"><p class="err" id="day-e" hidden></p></div>
+        </div>
+        <div class="f"><label for="count">How many people?</label><input id="count" name="count" type="number" inputmode="numeric" min="1" max="200" value="20"><p class="err" id="count-e" hidden>Enter a number from 1 to 200.</p></div>
+        <div class="need" id="need" aria-live="polite"></div>
+        <button class="btn" type="submit">Ask for this order</button>
+        <p class="done" id="done" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="visit on-light" id="visit">
+    <div class="wrap visit-in">
+      <div>
+        <h2>Come hungry</h2>
+        <address>12 Kalye Sabaw<br>Lipa City, Batangas</address>
+        <p>Walk in any time we're open. Parking is at the back, and there are high chairs for small kids.</p>
+      </div>
+      <table>
+        <caption>Opening hours</caption>
+        <tbody id="hours"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>Malapot is a made-up restaurant, and this is a sample website.</p>
+    <p>Designed and built by <a href="../" target="_top">Sean Calvin</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  // Inside the portfolio's phone frame a desktop scrollbar would look wrong; scrolling still works.
+  if (self !== top) document.documentElement.style.scrollbarWidth = 'none';
+  const peso = n => '₱' + n.toLocaleString('en-US');
+
+  /* Noodles: each strand is drawn twice, a dark edge under a bright top. */
+  const strands = [
+    'M70 216q50-34 100 2t104-6 110 6 150-8', 'M62 246q46 28 98-4t112 6 112-6 160 8', 'M80 276q56-30 104 4t112-8 104 10 120-14',
+    'M110 304q50-24 96 4t100-6 96 2 80-14', 'M120 196q56-20 104 4t112-6 130 10', 'M140 232q30 40 90 26t92-40 110 8',
+    'M210 292q30-40 84-30t84 34 90-22', 'M176 206q54 44 122 34t140-34', 'M92 262q60-46 128-20t130 30 156-22'
+  ];
+  $('noodles').innerHTML = strands.map(d => `<path d="${d}" stroke="#C77C10" stroke-width="21"/><path d="${d}" stroke="#FFC94F" stroke-width="14.5"/><path d="${d}" stroke="#FFE08C" stroke-width="4" transform="translate(0 -3)"/>`).join('');
+
+  /* Build your bowl */
+  const tops = [...$('tops').children], spoon = $('spoon');
+  const total = () => {
+    let sum = 75;
+    tops.forEach(b => {
+      const on = b.getAttribute('aria-pressed') === 'true';
+      if (on) sum += +b.dataset.p;
+      document.querySelector(`[data-top="${b.dataset.t}"]`).classList.toggle('in', on);
+    });
+    $('price').textContent = peso(sum);
+  };
+  $('tops').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    total();
+    spoon.classList.remove('nudge');
+    spoon.getBoundingClientRect();
+    spoon.classList.add('nudge');
+  });
+  total();
+
+  /* Hours, always in Philippine time. Sunday is day 0. */
+  const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const hours = [[9, 18], [9, 21], [9, 21], [9, 21], [9, 21], [9, 22], [9, 22]];
+  const say = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+  const manila = () => new Date(Date.now() + 8 * 3600e3);
+  const paint = () => {
+    const now = manila(), day = now.getUTCDay(), h = now.getUTCHours() + now.getUTCMinutes() / 60;
+    const [from, to] = hours[day], open = h >= from && h < to;
+    $('sign').textContent = open ? `Open until ${say(to)}` : h < from ? `Opens at ${say(from)}` : `Opens ${say(hours[(day + 1) % 7][0])} tomorrow`;
+    $('sign').classList.toggle('shut', !open);
+    $('hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<tr${d === day ? ' class="today"' : ''}><th scope="row">${names[d]}${d === day ? ' (today)' : ''}</th><td>${say(hours[d][0])} to ${say(hours[d][1])}</td></tr>`).join('');
+  };
+  paint();
+  setInterval(paint, 30000);
+
+  /* Party trays: the cheapest mix that feeds everyone */
+  const trays = n => {
+    let best = null;
+    for (let big = 0; big <= Math.ceil(n / 15); big++) {
+      const small = Math.max(0, Math.ceil((n - big * 15) / 8));
+      const cost = big * 1150 + small * 650;
+      if (!best || cost < best.cost) best = { big, small, cost };
+    }
+    return best;
+  };
+  const some = (n, word) => `${n} ${word} tray${n > 1 ? 's' : ''}`;
+  const count = $('count');
+  const people = () => { const n = Number(count.value); return Number.isInteger(n) && n >= 1 && n <= 200 ? n : 0; };
+  const flag = (id, msg) => {
+    const bad = Boolean(msg), p = $(id + '-e');
+    if (bad) p.textContent = msg;
+    p.hidden = !bad;
+    $(id).setAttribute('aria-invalid', bad);
+    if (bad) $(id).setAttribute('aria-describedby', id + '-e'); else $(id).removeAttribute('aria-describedby');
+    return bad;
+  };
+  const order = () => {
+    const n = people();
+    if (!n) { $('need').textContent = 'Type a number and we\'ll work out the trays.'; return ''; }
+    const t = trays(n), parts = [t.big && some(t.big, 'big'), t.small && some(t.small, 'small')].filter(Boolean).join(' and ');
+    $('need').innerHTML = `<b>${parts}, ${peso(t.cost)}</b>Feeds up to ${t.big * 15 + t.small * 8} people.`;
+    return parts;
+  };
+  count.addEventListener('input', () => { order(); if (people()) flag('count', ''); $('done').hidden = true; });
+  order();
+
+  const iso = d => d.toISOString().slice(0, 10);
+  const tomorrow = iso(new Date(+manila() + 864e5));
+  $('day').min = tomorrow;
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('who').value.trim(), day = $('day').value;
+    const bad = [
+      flag('who', name ? '' : 'Add a name for the order.') && 'who',
+      flag('day', !day ? 'Pick a day.' : day < tomorrow ? 'We need one day to prepare. Pick a later day.' : '') && 'day',
+      flag('count', people() ? '' : 'Enter a number from 1 to 200.') && 'count'
+    ].filter(Boolean);
+    $('done').hidden = true;
+    if (bad.length) { $(bad[0]).focus(); return; }
+    const when = new Date(day + 'T00:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    $('done').textContent = `Thanks, ${name}. That's ${order()} for ${when}. This is a sample site, so nothing was sent.`;
+    $('done').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
